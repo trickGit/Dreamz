@@ -1,6 +1,10 @@
 import SwiftUI
 
 struct RootTabView: View {
+    init() {
+        DuoTheme.configureAppearance()
+    }
+
     var body: some View {
         TabView {
             HomeView()
@@ -15,5 +19,6 @@ struct RootTabView: View {
             PlaceholderTabView(title: "Ajustes", symbol: "gearshape")
                 .tabItem { Label("Ajustes", systemImage: "gearshape") }
         }
+        .tint(DuoTheme.interactive)
     }
 }

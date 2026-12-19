@@ -39,59 +39,12 @@ struct HistoryView: View {
         NavigationStack {
             Group {
                 if entries.isEmpty {
-                    ContentUnavailableView {
-                        Label("Nenhuma atividade", systemImage: "figure.walk")
-                    } description: {
-                        Text("Registre seu primeiro treino para começar o histórico.")
-                    } actions: {
-                        HStack(spacing: 12) {
-                            Button("Registrar Força") { showingStrength = true }
-                            Button("Registrar Cardio") { showingCardio = true }
-                        }
-                    }
+                    emptyHistoryState
                 } else {
-                    List {
-                        Section {
-                            Picker("Filtro", selection: $filter) {
-                                ForEach(ActivityFilter.allCases) { option in
-                                    Text(option.label).tag(option)
-                                }
-                            }
-                            .pickerStyle(.segmented)
-                        }
-
-                        if buckets.isEmpty {
-                            Section {
-                                filterEmptyState
-                            }
-                        } else {
-                            ForEach(buckets) { bucket in
-                                Section {
-                                    ForEach(bucket.entries) { entry in
-                                        NavigationLink {
-                                            ActivityDetailView(entry: entry)
-                                        } label: {
-                                            HistoryRow(entry: entry)
-                                        }
-                                    }
-                                } header: {
-                                    HStack(spacing: 8) {
-                                        Text(rules.dayTitle(for: bucket.day))
-                                        if bucket.isDoubleActivityDay {
-                                            Text("Dia duplo")
-                                                .font(.caption2.weight(.semibold))
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 2)
-                                                .background(Color.accentColor.opacity(0.15))
-                                                .clipShape(Capsule())
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    historyList
                 }
             }
+            .background(DuoTheme.background.ignoresSafeArea())
             .navigationTitle("Histórico")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -109,6 +62,7 @@ struct HistoryView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .accessibilityLabel("Registrar atividade")
                 }
             }
             .sheet(isPresented: $showingStrength) {
@@ -118,35 +72,145 @@ struct HistoryView: View {
                 ActivityFormView(mode: .create(.cardio))
             }
         }
+        .tint(DuoTheme.interactive)
+    }
+
+    private var historyList: some View {
+        List {
+            Section {
+                Picker("Filtro", selection: $filter) {
+                    ForEach(ActivityFilter.allCases) { option in
+                        Text(option.label).tag(option)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .tint(DuoTheme.primary)
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+
+            if buckets.isEmpty {
+                Section {
+                    filterEmptyState
+                }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            } else {
+                ForEach(buckets) { bucket in
+                    Section {
+                        ForEach(bucket.entries) { entry in
+                            NavigationLink {
+                                ActivityDetailView(entry: entry)
+                            } label: {
+                                HistoryRow(entry: entry)
+                            }
+                            .listRowBackground(DuoTheme.surface)
+                        }
+                    } header: {
+                        HStack(spacing: 8) {
+                            Text(rules.dayTitle(for: bucket.day))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(DuoTheme.ink)
+
+                            if bucket.isDoubleActivityDay {
+                                DoubleDayBadge()
+                            }
+                        }
+                        .textCase(nil)
+                    }
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(DuoTheme.background)
+    }
+
+    private var emptyHistoryState: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                DuoIconBadge(
+                    symbol: "figure.walk",
+                    tint: DuoTheme.interactive,
+                    background: DuoTheme.surfaceMuted,
+                    size: 64
+                )
+
+                Text("Seu diário começa aqui")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(DuoTheme.ink)
+
+                Text("Registre uma sessão de força ou cardio. O histórico guarda cada passo, sem cobrança.")
+                    .font(.subheadline)
+                    .foregroundStyle(DuoTheme.secondaryInk)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 320)
+
+                VStack(spacing: 10) {
+                    Button("Registrar Força") {
+                        showingStrength = true
+                    }
+                    .buttonStyle(
+                        DuoSoftButtonStyle(
+                            tint: ActivityKind.strength.accentColor,
+                            background: ActivityKind.strength.softColor
+                        )
+                    )
+
+                    Button("Registrar Cardio") {
+                        showingCardio = true
+                    }
+                    .buttonStyle(
+                        DuoSoftButtonStyle(
+                            tint: ActivityKind.cardio.accentColor,
+                            background: ActivityKind.cardio.softColor
+                        )
+                    )
+                }
+                .frame(maxWidth: 300)
+                .padding(.top, 4)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(24)
+            .padding(.top, 40)
+        }
     }
 
     /// Estado exibido quando há registros no histórico, mas nenhum atende ao filtro.
     /// Fica dentro da lista, abaixo do seletor, para o usuário nunca perder os filtros.
     private var filterEmptyState: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "line.3.horizontal.decrease.circle")
-                .font(.largeTitle)
-                .foregroundStyle(.secondary)
+        VStack(spacing: 12) {
+            DuoIconBadge(
+                symbol: "line.3.horizontal.decrease",
+                tint: DuoTheme.interactive,
+                background: DuoTheme.surfaceMuted,
+                size: 54
+            )
 
             Text(filterEmptyTitle)
                 .font(.headline)
+                .foregroundStyle(DuoTheme.ink)
 
             Text(filterEmptyMessage)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DuoTheme.secondaryInk)
                 .multilineTextAlignment(.center)
 
             if filter != .all {
                 Button("Mostrar todas") {
                     filter = .all
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(
+                    DuoSoftButtonStyle(
+                        tint: DuoTheme.interactive,
+                        background: DuoTheme.surfaceMuted
+                    )
+                )
                 .padding(.top, 2)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 20)
-        .listRowBackground(Color.clear)
+        .padding(.vertical, 24)
     }
 }
 
@@ -157,23 +221,29 @@ private struct HistoryRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: entry.kind.symbolName)
-                .foregroundStyle(.tint)
-                .frame(width: 28)
+            DuoIconBadge(
+                symbol: entry.kind.symbolName,
+                tint: entry.kind.accentColor,
+                background: entry.kind.softColor,
+                size: DuoTheme.minTouch
+            )
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(entry.summaryTitle)
                     .font(.headline)
+                    .foregroundStyle(DuoTheme.ink)
                 Text("\(entry.durationMinutes) min · \(entry.intensity.label)")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DuoTheme.secondaryInk)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             Text(rules.timeTitle(for: entry.performedAt))
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(DuoTheme.secondaryInk)
         }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 }

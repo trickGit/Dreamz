@@ -21,6 +21,7 @@
 		B10000000000000000000039 = {isa = PBXBuildFile; fileRef = B10000000000000000000034; };
 		B1000000000000000000003A = {isa = PBXBuildFile; fileRef = B10000000000000000000035; };
 		B1000000000000000000003B = {isa = PBXBuildFile; fileRef = B10000000000000000000036; };
+		B30000000000000000000002 = {isa = PBXBuildFile; fileRef = B30000000000000000000001; };
 		C10000000000000000000006 = {isa = PBXBuildFile; fileRef = C1000000000000000000000A; };
 		C10000000000000000000007 = {isa = PBXBuildFile; fileRef = C1000000000000000000000B; };
 		C10000000000000000000008 = {isa = PBXBuildFile; fileRef = C1000000000000000000000C; };
@@ -47,6 +48,7 @@
 		B10000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailView.swift; sourceTree = "<group>"; };
 		B10000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		B10000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTabView.swift; sourceTree = "<group>"; };
+		B30000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C10000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = DUOPULSETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C1000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateRulesTests.swift; sourceTree = "<group>"; };
 		C1000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityValidationTests.swift; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 			B10000000000000000000001,
 			B10000000000000000000011,
 			B10000000000000000000021,
+			B30000000000000000000003,
 			B10000000000000000000031,
 			A10000000000000000000009,
 		); path = DUOPULSE; sourceTree = "<group>"; };
@@ -99,6 +102,9 @@
 			B10000000000000000000035,
 			B10000000000000000000036,
 		); path = Features; sourceTree = "<group>"; };
+		B30000000000000000000003 = {isa = PBXGroup; children = (
+			B30000000000000000000001,
+		); path = Design; sourceTree = "<group>"; };
 		C10000000000000000000009 = {isa = PBXGroup; children = (
 			C1000000000000000000000A,
 			C1000000000000000000000B,
@@ -148,6 +154,7 @@
 			B10000000000000000000039,
 			B1000000000000000000003A,
 			B1000000000000000000003B,
+			B30000000000000000000002,
 		); runOnlyForDeploymentPostprocessing = 0; };
 		C10000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 			C10000000000000000000006,

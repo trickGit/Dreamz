@@ -30,8 +30,10 @@ struct ActivityDetailView: View {
                 detailContent
             }
         }
+        .background(DuoTheme.background.ignoresSafeArea())
         .navigationTitle(snapshot.summaryTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .tint(DuoTheme.interactive)
         .toolbar {
             if !isDeleted {
                 Button("Editar") { showingEdit = true }
@@ -59,44 +61,90 @@ struct ActivityDetailView: View {
 
     private var detailContent: some View {
         List {
-            Section("Atividade") {
-                LabeledContent("Tipo", value: snapshot.kind.label)
+            Section {
+                HStack(spacing: 14) {
+                    DuoIconBadge(
+                        symbol: snapshot.kind.symbolName,
+                        tint: snapshot.kind.accentColor,
+                        background: snapshot.kind.softColor,
+                        size: 56
+                    )
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(snapshot.summaryTitle)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(DuoTheme.ink)
+                        Text("\(snapshot.kind.label) · \(rules.dayTitle(for: snapshot.performedAt))")
+                            .font(.subheadline)
+                            .foregroundStyle(DuoTheme.secondaryInk)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+            .listRowBackground(DuoTheme.surface)
+
+            Section {
                 LabeledContent("Data", value: rules.dayTitle(for: snapshot.performedAt))
                 LabeledContent("Hora", value: rules.timeTitle(for: snapshot.performedAt))
                 LabeledContent("Duração", value: "\(snapshot.durationMinutes) min")
                 LabeledContent("Intensidade", value: snapshot.intensity.label)
+            } header: {
+                sectionHeader("Detalhes")
             }
+            .listRowBackground(DuoTheme.surface)
 
             if snapshot.kind == .strength {
-                Section("Grupos musculares") {
+                Section {
                     ForEach(snapshot.muscleGroups, id: \.self) { group in
                         Text(group.label)
+                            .foregroundStyle(DuoTheme.ink)
                     }
+                } header: {
+                    sectionHeader("Grupos musculares")
                 }
+                .listRowBackground(DuoTheme.surface)
             } else {
-                Section("Cardio") {
+                Section {
                     LabeledContent("Modalidade", value: snapshot.cardioType?.label ?? "—")
                     if let distanceKm = snapshot.distanceKm {
                         LabeledContent("Distância", value: "\(formattedDistance(distanceKm)) km")
                     }
+                } header: {
+                    sectionHeader("Cardio")
                 }
+                .listRowBackground(DuoTheme.surface)
             }
 
-            Section("Observações") {
+            Section {
                 if let notes = snapshot.notes {
                     Text(notes)
+                        .foregroundStyle(DuoTheme.ink)
                 } else {
                     Text("Sem observações.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(DuoTheme.secondaryInk)
                 }
+            } header: {
+                sectionHeader("Observações")
             }
+            .listRowBackground(DuoTheme.surface)
 
             Section {
                 Button("Excluir atividade", role: .destructive) {
                     showingDeleteConfirmation = true
                 }
             }
+            .listRowBackground(DuoTheme.surface)
         }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(DuoTheme.background)
+    }
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(DuoTheme.ink)
+            .textCase(nil)
     }
 
     private var errorAlertBinding: Binding<Bool> {

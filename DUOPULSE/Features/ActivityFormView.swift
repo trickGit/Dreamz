@@ -85,19 +85,43 @@ struct ActivityFormView: View {
         return messages
     }
 
+    private var kindHint: String {
+        switch draft.kind {
+        case .strength:
+            return "Escolha os grupos musculares trabalhados."
+        case .cardio:
+            return "Escolha a modalidade e, se quiser, a distância."
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("Atividade") {
-                    HStack(spacing: 10) {
-                        Image(systemName: draft.kind.symbolName)
-                            .foregroundStyle(.tint)
-                        Text(draft.kind.label)
-                            .font(.headline)
+                Section {
+                    HStack(spacing: 12) {
+                        DuoIconBadge(
+                            symbol: draft.kind.symbolName,
+                            tint: draft.kind.accentColor,
+                            background: draft.kind.softColor,
+                            size: 48
+                        )
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(draft.kind.label)
+                                .font(.headline)
+                                .foregroundStyle(DuoTheme.ink)
+                            Text(kindHint)
+                                .font(.caption)
+                                .foregroundStyle(DuoTheme.secondaryInk)
+                        }
                     }
+                    .padding(.vertical, 4)
 
                     if draft.kind == .strength {
-                        MuscleGroupSelection(selection: $draft.muscleGroups)
+                        MuscleGroupSelection(
+                            selection: $draft.muscleGroups,
+                            tint: draft.kind.accentColor
+                        )
                     } else {
                         Picker("Modalidade", selection: $draft.cardioType) {
                             Text("Selecione").tag(nil as CardioType?)
@@ -106,9 +130,12 @@ struct ActivityFormView: View {
                             }
                         }
                     }
+                } header: {
+                    sectionHeader("Atividade")
                 }
+                .listRowBackground(DuoTheme.surface)
 
-                Section("Detalhes") {
+                Section {
                     TextField("Duração em minutos", text: $durationText)
                         .keyboardType(.numberPad)
 
@@ -118,6 +145,7 @@ struct ActivityFormView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .tint(DuoTheme.primary)
 
                     DatePicker(
                         "Data e hora",
@@ -127,22 +155,54 @@ struct ActivityFormView: View {
                     )
 
                     if draft.kind == .cardio {
-                        TextField("Distância em km (opcional)", text: $distanceText)
-                            .keyboardType(.decimalPad)
+                        HStack(spacing: 8) {
+                            Text("Distância")
+                            OptionalBadge()
+                            Spacer(minLength: 8)
+                            TextField("0,0", text: $distanceText)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                            Text("km")
+                                .foregroundStyle(DuoTheme.secondaryInk)
+                        }
                     }
+                } header: {
+                    sectionHeader("Detalhes")
                 }
-
-                Section("Observações") {
-                    TextEditor(text: $notesText)
-                        .frame(minHeight: 80)
-                }
+                .listRowBackground(DuoTheme.surface)
 
                 Section {
-                    Text("Campos obrigatórios: duração, grupo muscular (força) e modalidade (cardio). Datas futuras não são permitidas.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    TextEditor(text: $notesText)
+                        .frame(minHeight: 100)
+                        .scrollContentBackground(.hidden)
+                        .padding(8)
+                        .background(
+                            DuoTheme.surfaceMuted,
+                            in: RoundedRectangle(
+                                cornerRadius: DuoTheme.controlRadius,
+                                style: .continuous
+                            )
+                        )
+                } header: {
+                    HStack {
+                        sectionHeader("Observações")
+                        Spacer()
+                        OptionalBadge()
+                    }
+                    .textCase(nil)
                 }
+                .listRowBackground(DuoTheme.surface)
+
+                Section {
+                    Text("Obrigatórios: duração, grupo muscular (força) e modalidade (cardio). Distância e observações são opcionais e não impedem o salvamento. Datas futuras não são permitidas.")
+                        .font(.caption)
+                        .foregroundStyle(DuoTheme.secondaryInk)
+                }
+                .listRowBackground(Color.clear)
             }
+            .scrollContentBackground(.hidden)
+            .background(DuoTheme.background)
+            .tint(DuoTheme.interactive)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -151,6 +211,7 @@ struct ActivityFormView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Salvar") { save() }
+                        .fontWeight(.semibold)
                 }
             }
             .alert("Revise os campos", isPresented: $showingValidation) {
@@ -164,6 +225,13 @@ struct ActivityFormView: View {
                 Text(errorMessage ?? "")
             }
         }
+    }
+
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(DuoTheme.ink)
+            .textCase(nil)
     }
 
     private var errorAlertBinding: Binding<Bool> {
@@ -199,6 +267,7 @@ struct ActivityFormView: View {
 
 private struct MuscleGroupSelection: View {
     @Binding var selection: [MuscleGroup]
+    let tint: Color
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 120))], spacing: 8) {
@@ -211,18 +280,29 @@ private struct MuscleGroupSelection: View {
                         selection.append(group)
                     }
                 } label: {
-                    Text(group.label)
-                        .font(.subheadline)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(
-                            isSelected
-                                ? Color.accentColor.opacity(0.18)
-                                : Color.secondary.opacity(0.08)
-                        )
-                        .clipShape(Capsule())
+                    HStack(spacing: 6) {
+                        Text(group.label)
+                            .font(.subheadline.weight(isSelected ? .semibold : .regular))
+                        if isSelected {
+                            Image(systemName: "checkmark")
+                                .font(.caption.weight(.bold))
+                        }
+                    }
+                    .foregroundStyle(isSelected ? tint : DuoTheme.ink)
+                    .frame(maxWidth: .infinity, minHeight: DuoTheme.minTouch)
+                    .padding(.horizontal, 10)
+                    .background(
+                        isSelected ? tint.opacity(0.14) : DuoTheme.surfaceMuted,
+                        in: Capsule()
+                    )
+                    .overlay {
+                        Capsule()
+                            .stroke(isSelected ? tint.opacity(0.38) : Color.clear, lineWidth: 1)
+                    }
+                    .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(group.label)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
