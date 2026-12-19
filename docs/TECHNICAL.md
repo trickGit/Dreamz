@@ -30,6 +30,10 @@ Usar componentes SwiftUI, padrões de navegação nativos, SF Symbols, tipografi
 
 XCTest deve cobrir regras de calendário e meta semanal, classificação de atividade dupla, campos opcionais, registros retroativos, edição/exclusão, persistência e agregações estatísticas. Datas de teste devem controlar calendário e fuso para resultados determinísticos. Testar estados vazios e garantir que estatísticas usem registros reais.
 
+## Estado atual e abertura no Xcode
+
+O projeto Xcode inicial é apenas um ponto de entrada compilável, sem funcionalidades de produto. Abra `DUOPULSE.xcodeproj` no Xcode 15.2 e selecione o esquema `DUOPULSE`. A tela inicial informa que o desenvolvimento ainda não começou. Não há dependências externas nem configuração de backend.
+
 ## Restrições
 
-Não adicionar dependências desnecessárias. Não criar código, projeto Xcode, backend ou integrações externas antes da fase correspondente e aprovação. Considerar memória e capacidade limitadas do computador de desenvolvimento.
+Não adicionar dependências desnecessárias. Não implementar funcionalidades, backend ou integrações externas antes da fase correspondente e aprovação. Considerar memória e capacidade limitadas do computador de desenvolvimento.
