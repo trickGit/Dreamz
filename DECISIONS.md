@@ -1,23 +1,33 @@
-# Architecture Decision Records
+# Registro de Decisões de Arquitetura
 
-Record significant product and technical decisions here. For each entry include date, status, context, decision, and consequences. New proposals should be marked Proposed until accepted.
+Para novas decisões, registrar contexto, decisão, consequências e estado. Marcar propostas como **Proposta** até aprovação.
 
-## Accepted baseline decisions
+## ADR-001 — Aplicativo nativo com SwiftUI
+- **Estado:** Aceita como direção planejada.
+- **Contexto:** O produto busca uma experiência iOS premium e nativa.
+- **Decisão:** Usar Swift e SwiftUI, com alvo mínimo iOS 17.
+- **Consequências:** Compatibilidade deve ser validada com Xcode 15.2 e o ambiente de desenvolvimento informado.
 
-### ADR-001: Native iOS with SwiftUI
-- **Status:** Accepted
-- **Context:** The product is a focused iOS fitness tracker.
-- **Decision:** Plan a native Swift and SwiftUI application targeting iOS 17 or later.
-- **Consequences:** Use Apple platform capabilities and validate compatibility with the stated Xcode 15.2 environment.
+## ADR-002 — Persistência local na V1
+- **Estado:** Aceita.
+- **Contexto:** A primeira versão deve ser simples e centrada no uso pessoal.
+- **Decisão:** Planejar SwiftData local-first.
+- **Consequências:** Backend, contas, autenticação e sincronização em nuvem ficam fora da V1 e exigem aprovação explícita para inclusão.
 
-### ADR-002: Local-first V1 persistence
-- **Status:** Accepted
-- **Context:** V1 should remain simple and lightweight.
-- **Decision:** Plan SwiftData for on-device persistence; do not introduce backend or authentication without explicit approval.
-- **Consequences:** Sync and account features remain outside the current scope.
+## ADR-003 — MVVM simplificado
+- **Estado:** Aceita como direção planejada.
+- **Contexto:** Manter código compreensível e testável sem arquitetura excessiva.
+- **Decisão:** Separar apresentação, coordenação de estado e domínio com componentes pequenos.
+- **Consequências:** Criar abstrações somente quando resolverem uma necessidade concreta.
 
-### ADR-003: Simplified MVVM
-- **Status:** Accepted
-- **Context:** The app needs a maintainable structure without excess architecture.
-- **Decision:** Use a lightweight MVVM approach with focused boundaries.
-- **Consequences:** Add abstractions only when justified by concrete needs.
+## ADR-004 — Calendário semanal e atividade dupla
+- **Estado:** Aceita como regra de produto.
+- **Contexto:** Progresso e estatísticas precisam de interpretação consistente.
+- **Decisão:** Semana de segunda a domingo; meta conta atividades. Dia duplo requer força e cardio na mesma data local e é classificação, não atividade adicional.
+- **Consequências:** Usar calendário/fuso local do dispositivo e testar limites de data e semana.
+
+## ADR-005 — Escopo local e sem integrações na V1
+- **Estado:** Aceita.
+- **Contexto:** Preservar simplicidade, privacidade e viabilidade do projeto.
+- **Decisão:** V1 sem backend, contas, autenticação, sincronização, recursos sociais, IA ou Apple Health.
+- **Consequências:** Qualquer inclusão precisa de aprovação explícita.

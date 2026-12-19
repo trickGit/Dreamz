@@ -2,56 +2,34 @@
 
 **Move. Track. Improve.**
 
-DUOPULSE is a planned native iOS fitness tracking app designed to make it simple to record an entire fitness routine in one place. This repository currently contains project planning and documentation; the app is not implemented yet.
+DUOPULSE is a planned native iOS fitness tracker for recording and understanding strength training and cardio in one simple place: **“Your entire fitness routine, in one place.”** It is a personal project and a practical opportunity to build Swift and iOS development skills.
 
-## Vision
+## V1 at a glance
 
-A focused, premium-feeling companion that makes recording activity quick and reviewing progress clear, without unnecessary complexity.
+The planned first version includes a weekly home overview and activity goal, quick logging for strength and cardio, editable chronological history, real-data statistics, and basic preferences. Supported cardio includes running, walking, treadmill, cycling, elliptical, and other. Strength sessions can cover multiple muscle groups.
 
-## Planned V1
+The app is not implemented yet. This repository currently contains planning and documentation only; no feature should be read as shipped.
 
-- Log strength training, running, walking, treadmill, cycling, elliptical and other cardio.
-- Review workout history and basic progress statistics.
-- Keep personal workout data locally on the device.
+## Product principles
 
-These are planned capabilities, not implemented features.
+Simple, consistent, premium native iOS experience. The app is local-first. Weekly progress runs Monday through Sunday and counts activities. A double-activity day classifies a local calendar date containing both strength and cardio; it is not an extra activity. Rest is normal.
 
-## Technology
+## Planned technology
 
-Swift, SwiftUI, SwiftData, Swift Charts, SF Symbols and XCTest. Minimum iOS target: 17. Planned architecture: simplified MVVM with clear boundaries and minimal dependencies.
+Swift, SwiftUI, SwiftData, Swift Charts, SF Symbols and XCTest, organized with simplified MVVM. Minimum target: iOS 17. The development environment is Xcode 15.2 on macOS Ventura 13.7.8, Intel MacBook Pro (2017), 8 GB RAM.
 
-## Architecture
+## Documentation
 
-SwiftUI views present state and forward user actions to focused view models. Domain models describe activities and sessions. SwiftData provides local persistence; Swift Charts presents derived statistics. Details are documented in [docs/TECHNICAL.md](docs/TECHNICAL.md).
+- `docs/PRD.md`: V1 screens, fields, scope and business rules
+- `docs/TECHNICAL.md`: architecture, data concepts, persistence and testing
+- `docs/DESIGN.md`: visual direction and initial palette
+- `docs/ROADMAP.md`: project phases
+- `TASKS.md`: actionable checklist
+- `DECISIONS.md`: recorded product and architecture decisions
+- `AGENTS.md`: guidance for future AI coding sessions
 
-## Structure
+No Xcode project or setup steps exist yet. The planned project will be created in a later phase.
 
-- `docs/`: product, technical, design and roadmap documentation
-- `AGENTS.md`: instructions for future coding agents
-- `TASKS.md`: phased checklist
-- `DECISIONS.md`: architecture decision records
+## Out of scope for V1
 
-The Xcode project and application source will be added in a later phase.
-
-## Requirements and setup
-
-Planned development environment: macOS Ventura 13.7.8, Xcode 15.2, Intel MacBook Pro (2017), 8 GB RAM. The app targets iOS 17. No setup or dependencies are currently required because this repository is documentation only. When the Xcode project exists, open it with Xcode and follow its build instructions.
-
-## Roadmap
-
-1. Repository and documentation
-2. Visual design and prototypes
-3. Xcode project and technical foundation
-4. Main features
-5. Testing and refinement
-6. V1 release
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) and [TASKS.md](TASKS.md).
-
-## Status
-
-Planning and repository organization. No iOS app, Xcode project, or product features have been implemented.
-
-## Future possibilities
-
-Potential later exploration includes additional activity types, richer trends, and optional data integrations. These are not V1 commitments and require product decisions.
+Backend, accounts, authentication, cloud sync, social features, AI and Apple Health integration are excluded unless explicitly approved. Possible future work must remain separate from V1 commitments; see the roadmap and decisions log.

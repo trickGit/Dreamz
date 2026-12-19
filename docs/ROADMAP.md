@@ -1,10 +1,34 @@
-# Roadmap
+# Roteiro do Projeto
 
-1. **Repository and documentation**: establish project guidance, requirements, technical direction, design baseline, and task tracking.
-2. **Visual design and prototypes**: explore key flows and validate activity logging and navigation.
-3. **Xcode project and technical foundation**: create the iOS project, SwiftData foundation, navigation, and initial tests.
-4. **Main features**: implement activity logging, history, and basic statistics in agreed increments.
-5. **Testing and refinement**: test persistence and key flows; refine accessibility, appearance, performance, and usability.
-6. **V1 release**: finalize release scope, documentation, and distribution readiness.
+## 1. Repositório e documentação
+- [x] Criar estrutura inicial e documentação do projeto.
+- [x] Consolidar visão, público, escopo V1 e regras de negócio.
+- [ ] Revisar e aprovar eventuais decisões de produto ainda abertas.
 
-All phases after repository documentation are pending; dates and detailed acceptance criteria remain to be planned.
+## 2. Design visual e protótipos
+- [ ] Desenhar fluxos de início, registro de força/cardio, histórico, estatísticas e ajustes.
+- [ ] Prototipar temas claro e escuro a partir da paleta inicial.
+- [ ] Validar legibilidade, acessibilidade e estados vazios.
+
+## 3. Projeto Xcode e base técnica
+- [ ] Criar projeto SwiftUI com alvo iOS 17 quando esta fase for autorizada.
+- [ ] Definir modelos finais e persistência SwiftData local.
+- [ ] Estabelecer navegação e testes XCTest fundamentais.
+
+## 4. Funcionalidades principais
+- [ ] Construir início, meta semanal e ações rápidas.
+- [ ] Implementar registro de força e cardio com campos e regras do PRD.
+- [ ] Implementar histórico, agrupamento, filtros, detalhes, edição e exclusão.
+- [ ] Implementar estatísticas derivadas de dados reais.
+- [ ] Implementar ajustes definidos para V1.
+
+## 5. Testes e refinamento
+- [ ] Testar regras de calendário, fuso, meta e atividade dupla.
+- [ ] Validar persistência, campos opcionais e registros retroativos.
+- [ ] Refinar acessibilidade, desempenho, estados vazios e aparência.
+
+## 6. Lançamento V1
+- [ ] Aprovar critérios finais e checklist de lançamento.
+- [ ] Validar versão, documentação e distribuição.
+
+Somente a organização documental está concluída neste estágio. Nenhuma funcionalidade do aplicativo está implementada.

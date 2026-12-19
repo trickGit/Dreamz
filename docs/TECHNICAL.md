@@ -1,30 +1,35 @@
-# Technical Plan
+# Plano Técnico
 
-## Platform and tools
+## Plataforma e ferramentas planejadas
 
-Native iOS, Swift, SwiftUI, SwiftData, Swift Charts, SF Symbols and XCTest. Minimum deployment target: iOS 17. The stated development environment is macOS Ventura 13.7.8 with Xcode 15.2 on a 2017 Intel MacBook Pro with 8 GB RAM. Keep builds and dependencies lightweight.
+Aplicativo nativo para iOS, escrito em Swift e SwiftUI, com SwiftData para persistência local, Swift Charts para visualizações, SF Symbols para ícones e XCTest para testes. Arquitetura MVVM simplificada. O projeto deve permanecer leve e compatível com o alvo mínimo iOS 17 e o ambiente informado: macOS Ventura 13.7.8, Xcode 15.2, MacBook Pro Intel 2017 com 8 GB de RAM.
 
-## Architecture
+## Arquitetura
 
-Use a simplified MVVM organization. SwiftUI views render state and forward user intent; focused view models coordinate presentation logic; domain types express workout concepts; persistence access stays behind small, testable boundaries. Add abstractions only when they solve a concrete problem.
+- **Views SwiftUI:** apresentação, navegação nativa e entrada de dados.
+- **View models:** estado e coordenação da lógica de apresentação, sem abstrações genéricas prematuras.
+- **Domínio:** tipos explícitos para atividades, modalidades, intensidade e datas.
+- **Persistência:** acesso local via SwiftData encapsulado em componentes pequenos e testáveis.
+- **Estatísticas:** agregações derivadas dos registros reais; nenhuma amostra fictícia apresentada como dado do usuário.
 
-## Planned data concepts
+Esta arquitetura é uma direção planejada, ainda não implementada.
 
-- ActivityType: strength, run, walk, treadmill, cycling, elliptical, other.
-- WorkoutSession: stable identifier, activity type, start date/time, optional duration, notes, and activity-specific values.
-- Strength details: exercise entries with sets/repetitions and optional load, subject to UX decisions.
-- Cardio details: optional duration and suitable distance or intensity values.
+## Conceitos de dados planejados
 
-These are conceptual models, not finalized schemas. Avoid forcing irrelevant fields onto every activity.
+Uma atividade deve distinguir força de cardio, ter identificador estável, data/hora, duração e intensidade, além de observações opcionais. Treinos de força admitem múltiplos grupos musculares; cardio registra modalidade e distância opcional. Modelos finais devem evitar campos obrigatórios irrelevantes e permitir edição e exclusão. Unidades e estratégia de migração devem ser definidas antes da implementação.
 
-## Persistence
+## Persistência e calendário
 
-Use SwiftData for local persistence. Define deletion/edit behavior, model migrations, and measurement units before implementation. No backend, account, or sync system is planned for V1.
+SwiftData armazenará os dados localmente na V1. Datas para agrupamento, semanas, meta e atividade dupla devem ser calculadas usando calendário e fuso local do dispositivo. A semana é de segunda a domingo. Dia duplo exige força e cardio na mesma data local e é apenas uma classificação. Não planejar backend, contas, autenticação ou sincronização na V1.
 
-## Design system
+## Interface e design system
 
-Follow native SwiftUI patterns, SF Symbols, adaptive light/dark appearance, and the starting palette in `DESIGN.md`. Use semantic colors where possible so contrast adapts to appearance.
+Usar componentes SwiftUI, padrões de navegação nativos, SF Symbols, tipografia e espaçamento consistentes, modo claro/escuro e animações sutis. A paleta inicial está em `DESIGN.md`; validar contraste e cores adaptáveis durante prototipagem.
 
-## Testing
+## Testes
 
-Use XCTest for domain rules, view-model behavior, persistence behavior, and critical flows. Keep tests deterministic and avoid unnecessary frameworks. Validate supported iOS deployment behavior in Xcode 15.2.
+XCTest deve cobrir regras de calendário e meta semanal, classificação de atividade dupla, campos opcionais, registros retroativos, edição/exclusão, persistência e agregações estatísticas. Datas de teste devem controlar calendário e fuso para resultados determinísticos. Testar estados vazios e garantir que estatísticas usem registros reais.
+
+## Restrições
+
+Não adicionar dependências desnecessárias. Não criar código, projeto Xcode, backend ou integrações externas antes da fase correspondente e aprovação. Considerar memória e capacidade limitadas do computador de desenvolvimento.

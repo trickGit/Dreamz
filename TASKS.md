@@ -1,34 +1,39 @@
-# Development Tasks
+# Tarefas de Desenvolvimento
 
-## Completed
-- [x] Establish repository documentation structure.
-- [x] Record initial product, technical, design, and roadmap direction.
-- [x] Record AI agent working guidance.
+## Concluído
+- [x] Preparar a estrutura do repositório e instruções para agentes.
+- [x] Documentar visão, público-alvo, funcionalidades planejadas da V1 e regras de negócio.
+- [x] Registrar direção técnica, visual e roteiro do projeto.
 
-## Pending
+## Pendente
 
-### 1. Repository and documentation
-- [ ] Review product assumptions and approve V1 acceptance criteria.
-- [ ] Confirm repository documentation reflects intended scope.
+### 1. Repositório e documentação
+- [ ] Revisar e aprovar decisões de produto ainda abertas.
 
-### 2. Visual design and prototypes
-- [ ] Sketch navigation and primary activity logging flows.
-- [ ] Prototype light/dark tokens and validate accessibility.
+### 2. Design visual e protótipos
+- [ ] Prototipar as telas e fluxos da V1.
+- [ ] Definir variações claro/escuro e validar acessibilidade.
 
-### 3. Xcode project and technical foundation
-- [ ] Create an iOS 17 SwiftUI project when explicitly entering this phase.
-- [ ] Define finalized domain models and SwiftData persistence rules.
-- [ ] Add focused XCTest coverage.
+### 3. Projeto Xcode e base técnica
+- [ ] Criar projeto iOS 17 em fase autorizada.
+- [ ] Definir modelos SwiftData e estratégia de persistência/migração.
+- [ ] Preparar navegação e testes XCTest.
 
-### 4. Main features
-- [ ] Implement workout logging for agreed activity types.
-- [ ] Implement history and session details.
-- [ ] Implement basic statistics.
+### 4. Funcionalidades principais
+- [ ] Construir início com progresso, meta padrão de cinco atividades, distribuição e ações rápidas.
+- [ ] Registrar força com grupos musculares múltiplos, duração, intensidade, data/hora e notas opcionais.
+- [ ] Registrar cardio com modalidade, duração, distância opcional, intensidade, data/hora e notas opcionais.
+- [ ] Criar histórico cronológico agrupado por data, filtros, detalhes, edição e exclusão.
+- [ ] Criar estatísticas semanais/mensais, horas, contagens, distância, dias duplos e gráficos com dados reais.
+- [ ] Criar ajustes de meta, unidade km e aparência Sistema/Claro/Escuro.
 
-### 5. Testing and refinement
-- [ ] Validate edit/delete behavior and persistence.
-- [ ] Refine accessibility, performance, and visual polish.
+### 5. Testes e refinamento
+- [ ] Testar semana segunda-domingo, meta por atividade, fuso local e classificação de dia duplo.
+- [ ] Testar descanso, campos opcionais, datas retroativas, edição, exclusão e persistência.
+- [ ] Refinar acessibilidade, estados vazios e desempenho.
 
-### 6. V1 release
-- [ ] Approve final scope and release checklist.
-- [ ] Prepare release documentation and distribution.
+### 6. Lançamento V1
+- [ ] Aprovar checklist de lançamento e preparar distribuição.
+
+## Fora da V1 sem aprovação explícita
+Backend, contas, autenticação, sincronização em nuvem, recursos sociais, IA e Apple Health.

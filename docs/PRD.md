@@ -1,33 +1,56 @@
-# Product Requirements: DUOPULSE
+# Requisitos do Produto — DUOPULSE
 
-## Purpose
+## Visão
 
-Help people quickly record and review their fitness routine in one place. The intended experience is simple, focused, and premium, with workout entry taking priority over social features or complex coaching.
+O DUOPULSE é um aplicativo nativo de iOS para registrar e visualizar, de forma simples e unificada, treinos de força e atividades cardiovasculares. A ideia central é **“Your entire fitness routine, in one place.”** A tagline é **“Move. Track. Improve.”** O projeto também é uma oportunidade pessoal de desenvolver habilidades práticas em Swift e iOS.
 
-## Target experience
+## Público-alvo
 
-A user can choose an activity, record its relevant details, save a session, and later review history and basic progress. The app is planned for native iOS and local-first personal use.
+Pessoas que praticam modalidades variadas e querem acompanhar a rotina sem depender de vários aplicativos complexos. A experiência inicial considera especialmente quem alterna musculação e cardio durante a semana.
 
-## V1 scope
+## Escopo da V1 (planejado)
 
-Planned activities: strength training, running, walking, treadmill, cycling, elliptical, and other cardio. Planned capabilities: record sessions, browse workout history, and view basic statistics. No feature is implemented yet.
+### Início
+- Saudação e data atual.
+- Progresso semanal e meta padrão de cinco atividades.
+- Distribuição entre força e cardio.
+- Última atividade registrada e atividades recentes.
+- Ações rápidas para registrar força ou cardio.
 
-## Main screens (planned)
+### Registro de treino de força
+- Grupos musculares com seleção múltipla: peito, costas, ombros, bíceps, tríceps, pernas, abdômen, corpo inteiro e outro.
+- Duração, intensidade (leve, normal ou intensa), data/hora e observações opcionais.
 
-- Home/dashboard: entry points to start or record activity and a concise overview.
-- Activity logging: activity-specific session details.
-- History: chronological saved sessions and detail view.
-- Statistics: simple trends derived from local records.
-- Settings: limited app preferences, if needed for V1.
+### Registro de cardio
+- Modalidades: corrida, caminhada, esteira, ciclismo, elíptico e outro.
+- Tipo, duração, distância opcional, intensidade, data/hora e observações opcionais.
 
-## Business rules to resolve during design
+### Histórico
+- Lista cronológica agrupada por data, filtros para força e cardio, detalhes, edição e exclusão de atividades, além de estados vazios amigáveis.
 
-- Each saved session has an activity type and date/time.
-- Activity-specific measurements should be optional where not relevant.
-- Users should be able to correct or remove their own records.
-- Statistics must be derived from recorded data and clearly handle empty history.
-- Data is stored locally for V1; sync and accounts are out of scope without explicit approval.
+### Estatísticas
+- Total de atividades; totais semanais e mensais; horas de treino; contagens de força e cardio; distância acumulada; dias de atividade dupla; gráficos de atividade semanal e distribuição.
+- Exibir somente dados reais registrados, sem estatísticas fictícias.
 
-## Quality goals
+### Ajustes
+- Meta semanal (padrão: cinco atividades), unidade de distância (km), aparência (Sistema, Claro ou Escuro), informações e versão do aplicativo.
 
-Fast entry, clear accessibility and readable typography, native interaction patterns, light and dark appearance, reliable local persistence, and responsive performance on supported devices.
+## Regras de negócio
+
+1. A semana começa na segunda-feira e termina no domingo.
+2. A meta semanal conta atividades registradas, não dias consecutivos.
+3. Um dia de atividade dupla é uma data de calendário local com pelo menos um treino de força e uma sessão de cardio.
+4. Dia de atividade dupla é uma classificação, não uma atividade adicional.
+5. Dias de descanso são normais e nunca devem ser tratados como falha.
+6. Campos opcionais nunca podem impedir o salvamento.
+7. É permitido registrar atividades em datas anteriores.
+8. Atividades podem ser editadas e excluídas.
+9. Cálculos de datas respeitam o fuso horário local do dispositivo.
+
+## Fora da V1
+
+Backend, contas, autenticação, sincronização em nuvem, recursos sociais, inteligência artificial e integração com Apple Health não fazem parte da V1. Qualquer inclusão exige aprovação explícita.
+
+## Princípios de experiência e qualidade
+
+Simplicidade, consistência, experiência nativa premium, navegação compreensível, acessibilidade e privacidade local. Detalhes visuais estão em `DESIGN.md`; decisões técnicas em `TECHNICAL.md`.
