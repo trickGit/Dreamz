@@ -8,7 +8,7 @@ DUOPULSE is a planned native iOS fitness tracker for recording and understanding
 
 The planned first version includes a weekly home overview and activity goal, quick logging for strength and cardio, editable chronological history, real-data statistics, and basic preferences. Supported cardio includes running, walking, treadmill, cycling, elliptical, and other. Strength sessions can cover multiple muscle groups.
 
-The app is not implemented yet. This repository currently contains planning and documentation only; no feature should be read as shipped.
+The first vertical increment is implemented: local persistence of strength and cardio activities, a grouped history with filters, detail, editing and confirmed deletion. Home overview and statistics are still planned for later increments.
 
 ## Product principles
 
@@ -28,7 +28,7 @@ Swift, SwiftUI, SwiftData, Swift Charts, SF Symbols and XCTest, organized with s
 - `DECISIONS.md`: recorded product and architecture decisions
 - `AGENTS.md`: guidance for future AI coding sessions
 
-No Xcode project or setup steps exist yet. The planned project will be created in a later phase.
+The Xcode project `DUOPULSE.xcodeproj` exists and is grouped into `App`, `Domain`, `Persistence` and `Features`, with a `DUOPULSETests` XCTest target. Open it with Xcode 15.2, select the `DUOPULSE` scheme and an iPhone simulator running iOS 17. The V1 build targets iPhone only.
 
 ## Out of scope for V1
 
