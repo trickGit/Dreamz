@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct RootTabView: View {
+    @Environment(\.appLanguage) private var language
+
     init() {
         DuoTheme.configureAppearance()
     }
@@ -8,16 +10,16 @@ struct RootTabView: View {
     var body: some View {
         TabView {
             HomeView()
-                .tabItem { Label("Início", systemImage: "house") }
+                .tabItem { Label(language.text("tab.home"), systemImage: "house") }
 
             HistoryView()
-                .tabItem { Label("Histórico", systemImage: "clock.arrow.circlepath") }
+                .tabItem { Label(language.text("tab.history"), systemImage: "clock.arrow.circlepath") }
 
-            PlaceholderTabView(title: "Estatísticas", symbol: "chart.bar")
-                .tabItem { Label("Estatísticas", systemImage: "chart.bar") }
+            PlaceholderTabView(title: language.text("tab.statistics"), symbol: "chart.bar")
+                .tabItem { Label(language.text("tab.statistics"), systemImage: "chart.bar") }
 
-            PlaceholderTabView(title: "Ajustes", symbol: "gearshape")
-                .tabItem { Label("Ajustes", systemImage: "gearshape") }
+            SettingsView()
+                .tabItem { Label(language.text("tab.settings"), systemImage: "gearshape") }
         }
         .tint(DuoTheme.interactive)
     }

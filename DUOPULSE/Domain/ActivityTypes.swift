@@ -6,10 +6,13 @@ enum ActivityKind: String, CaseIterable {
     case strength
     case cardio
 
-    var label: String {
+    /// Atalho em português para chamadas legadas; a interface usa `label(_:)`.
+    var label: String { label(.ptBR) }
+
+    func label(_ language: AppLanguage) -> String {
         switch self {
-        case .strength: return "Força"
-        case .cardio: return "Cardio"
+        case .strength: return language.text("activity.kind.strength")
+        case .cardio: return language.text("activity.kind.cardio")
         }
     }
 
@@ -26,11 +29,13 @@ enum Intensity: String, CaseIterable {
     case normal
     case intense
 
-    var label: String {
+    var label: String { label(.ptBR) }
+
+    func label(_ language: AppLanguage) -> String {
         switch self {
-        case .light: return "Leve"
-        case .normal: return "Normal"
-        case .intense: return "Intensa"
+        case .light: return language.text("intensity.light")
+        case .normal: return language.text("intensity.normal")
+        case .intense: return language.text("intensity.intense")
         }
     }
 }
@@ -46,17 +51,19 @@ enum MuscleGroup: String, CaseIterable {
     case fullBody
     case other
 
-    var label: String {
+    var label: String { label(.ptBR) }
+
+    func label(_ language: AppLanguage) -> String {
         switch self {
-        case .chest: return "Peito"
-        case .back: return "Costas"
-        case .shoulders: return "Ombros"
-        case .biceps: return "Bíceps"
-        case .triceps: return "Tríceps"
-        case .legs: return "Pernas"
-        case .abs: return "Abdômen"
-        case .fullBody: return "Corpo inteiro"
-        case .other: return "Outro"
+        case .chest: return language.text("muscle.chest")
+        case .back: return language.text("muscle.back")
+        case .shoulders: return language.text("muscle.shoulders")
+        case .biceps: return language.text("muscle.biceps")
+        case .triceps: return language.text("muscle.triceps")
+        case .legs: return language.text("muscle.legs")
+        case .abs: return language.text("muscle.abs")
+        case .fullBody: return language.text("muscle.fullBody")
+        case .other: return language.text("muscle.other")
         }
     }
 }
@@ -69,14 +76,16 @@ enum CardioType: String, CaseIterable {
     case elliptical
     case other
 
-    var label: String {
+    var label: String { label(.ptBR) }
+
+    func label(_ language: AppLanguage) -> String {
         switch self {
-        case .running: return "Corrida"
-        case .walking: return "Caminhada"
-        case .treadmill: return "Esteira"
-        case .cycling: return "Ciclismo"
-        case .elliptical: return "Elíptico"
-        case .other: return "Outro"
+        case .running: return language.text("cardio.running")
+        case .walking: return language.text("cardio.walking")
+        case .treadmill: return language.text("cardio.treadmill")
+        case .cycling: return language.text("cardio.cycling")
+        case .elliptical: return language.text("cardio.elliptical")
+        case .other: return language.text("cardio.other")
         }
     }
 }
@@ -121,32 +130,52 @@ struct ActivityDraft {
         return trimmed
     }
 
-    func validationErrors(now: Date = Date()) -> [String] {
+    /// Atalho em português para chamadas legadas; a interface informa o idioma resolvido.
+    func validationErrors(now: Date = Date(), language: AppLanguage = .ptBR) -> [String] {
         var errors: [String] = []
 
         if durationMinutes <= 0 {
-            errors.append("Informe uma duração maior que zero.")
+            errors.append(language.text("validation.durationPositive"))
         }
 
         if performedAt > now {
-            errors.append("Não é possível registrar uma atividade com data futura.")
+            errors.append(language.text("validation.futureDate"))
         }
 
         switch kind {
         case .strength:
             if muscleGroups.isEmpty {
-                errors.append("Selecione ao menos um grupo muscular.")
+                errors.append(language.text("validation.muscleRequired"))
             }
         case .cardio:
             if cardioType == nil {
-                errors.append("Selecione a modalidade de cardio.")
+                errors.append(language.text("validation.cardioRequired"))
             }
         }
 
         if let distanceKm, (!distanceKm.isFinite || distanceKm < 0) {
-            errors.append("Informe uma distância válida (maior ou igual a zero).")
+            errors.append(language.text("validation.distanceInvalid"))
         }
 
         return errors
+    }
+}
+
+/// Título de resumo compartilhado entre a entidade e o snapshot do detalhe.
+/// A tradução acontece só na exibição; os `rawValue` persistidos não mudam.
+enum ActivitySummary {
+    static func title(
+        kind: ActivityKind,
+        muscleGroups: [MuscleGroup],
+        cardioType: CardioType?,
+        in language: AppLanguage
+    ) -> String {
+        switch kind {
+        case .strength:
+            let names = muscleGroups.map { $0.label(language) }.joined(separator: ", ")
+            return names.isEmpty ? kind.label(language) : names
+        case .cardio:
+            return cardioType?.label(language) ?? kind.label(language)
+        }
     }
 }

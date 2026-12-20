@@ -57,6 +57,16 @@ struct DateRules {
         return formatter.string(from: date)
     }
 
+    /// Título da data no Início, como “segunda-feira, 6 de maio”.
+    func homeTitle(for date: Date, locale: Locale = .current) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = calendar
+        formatter.timeZone = timeZone
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate("EEEEMMMMd")
+        return formatter.string(from: date)
+    }
+
     func timeTitle(for date: Date, locale: Locale = .current) -> String {
         let formatter = DateFormatter()
         formatter.calendar = calendar

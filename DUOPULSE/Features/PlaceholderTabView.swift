@@ -5,6 +5,8 @@ struct PlaceholderTabView: View {
     let title: String
     let symbol: String
 
+    @Environment(\.appLanguage) private var language
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
@@ -21,13 +23,13 @@ struct PlaceholderTabView: View {
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(DuoTheme.ink)
 
-                Text("Esta área ainda está sendo preparada. Enquanto isso, registre e consulte suas atividades no Início e no Histórico.")
+                Text(language.text("placeholder.message"))
                     .font(.subheadline)
                     .foregroundStyle(DuoTheme.secondaryInk)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 320)
 
-                Text("Próximo incremento")
+                Text(language.text("placeholder.nextIncrement"))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(DuoTheme.secondaryInk)
                     .padding(.horizontal, 10)

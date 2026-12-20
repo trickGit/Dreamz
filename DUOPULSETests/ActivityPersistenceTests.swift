@@ -235,4 +235,36 @@ final class ActivityPersistenceTests: XCTestCase {
         XCTAssertNil(fetched.first?.cardioType, "Campos de cardio devem ser limpos ao virar força.")
         XCTAssertNil(fetched.first?.distanceKm)
     }
+
+    func testLocalizationDoesNotChangeStoredRawValuesOrNotes() throws {
+        let container = try ModelContainerFactory.makeInMemory()
+        let context = ModelContext(container)
+        let past = Date().addingTimeInterval(-3_600)
+        let notes = "Treino forte\ncom foco"
+
+        let entry = ActivityEntry(
+            kind: .strength,
+            performedAt: past,
+            durationMinutes: 45,
+            intensity: .intense,
+            notes: notes,
+            muscleGroups: [.chest, .legs]
+        )
+        context.insert(entry)
+        try context.save()
+
+        let fetched = try XCTUnwrap(try context.fetch(FetchDescriptor<ActivityEntry>()).first)
+        XCTAssertEqual(fetched.summaryTitle(in: .ptBR), "Peito, Pernas")
+        XCTAssertEqual(fetched.summaryTitle(in: .en), "Chest, Legs")
+        XCTAssertEqual(fetched.summaryTitle(in: .ko), "가슴, 다리")
+
+        XCTAssertEqual(fetched.notes, notes)
+        XCTAssertEqual(fetched.kindRaw, "strength")
+        XCTAssertEqual(fetched.intensityRaw, "intense")
+        XCTAssertEqual(fetched.muscleGroupRaws, ["chest", "legs"])
+
+        let snapshot = ActivityEntrySnapshot(entry: fetched)
+        XCTAssertEqual(snapshot.summaryTitle(in: .en), "Chest, Legs")
+        XCTAssertEqual(snapshot.notes, notes)
+    }
 }

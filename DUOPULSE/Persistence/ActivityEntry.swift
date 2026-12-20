@@ -90,14 +90,18 @@ final class ActivityEntry {
         cardioTypeRaw.flatMap(CardioType.init(rawValue:))
     }
 
+    /// Atalho em português para chamadas legadas; a interface usa `summaryTitle(in:)`.
     var summaryTitle: String {
-        switch kind {
-        case .strength:
-            let names = muscleGroups.map(\.label).joined(separator: ", ")
-            return names.isEmpty ? ActivityKind.strength.label : names
-        case .cardio:
-            return cardioType?.label ?? ActivityKind.cardio.label
-        }
+        summaryTitle(in: .ptBR)
+    }
+
+    func summaryTitle(in language: AppLanguage) -> String {
+        ActivitySummary.title(
+            kind: kind,
+            muscleGroups: muscleGroups,
+            cardioType: cardioType,
+            in: language
+        )
     }
 }
 

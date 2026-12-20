@@ -4,24 +4,24 @@ import SwiftUI
 /// O progresso semanal real entra em um incremento posterior.
 struct HomeView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.appLanguage) private var language
 
     @State private var showingStrength = false
     @State private var showingCardio = false
 
+    private let rules = DateRules()
+
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return "Bom dia"
-        case 12..<18: return "Boa tarde"
-        default: return "Boa noite"
+        case 5..<12: return language.text("home.greeting.morning")
+        case 12..<18: return language.text("home.greeting.afternoon")
+        default: return language.text("home.greeting.evening")
         }
     }
 
     private var todayTitle: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "pt_BR")
-        formatter.dateFormat = "EEEE, d 'de' MMMM"
-        return formatter.string(from: Date())
+        rules.homeTitle(for: Date(), locale: language.locale)
     }
 
     private var actionColumns: [GridItem] {
@@ -37,7 +37,7 @@ struct HomeView: View {
                     heroCard
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Como você quer se mover hoje?")
+                        Text(language.text("home.section.prompt"))
                             .font(.headline)
                             .foregroundStyle(DuoTheme.ink)
 
@@ -56,7 +56,7 @@ struct HomeView: View {
                 .padding(20)
             }
             .background(DuoTheme.background.ignoresSafeArea())
-            .navigationTitle("Início")
+            .navigationTitle(language.text("tab.home"))
             .sheet(isPresented: $showingStrength) {
                 ActivityFormView(mode: .create(.strength))
             }
@@ -86,11 +86,11 @@ struct HomeView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("\(greeting), que bom ter você aqui.")
+                Text(language.format("home.greeting.message", greeting))
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(DuoTheme.ink)
 
-                Text("Registre seu movimento de hoje. Sem pressa e sem cobrança: cada sessão conta.")
+                Text(language.text("home.today.intro"))
                     .font(.subheadline)
                     .foregroundStyle(DuoTheme.secondaryInk)
             }
@@ -117,11 +117,11 @@ struct HomeView: View {
             )
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Descanso também faz parte")
+                Text(language.text("home.rest.title"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DuoTheme.ink)
 
-                Text("Registre quando fizer sentido para você. O histórico guarda cada sessão.")
+                Text(language.text("home.rest.message"))
                     .font(.footnote)
                     .foregroundStyle(DuoTheme.secondaryInk)
             }
@@ -143,6 +143,12 @@ private struct HomeActionCard: View {
     let kind: ActivityKind
     let action: () -> Void
 
+    @Environment(\.appLanguage) private var language
+
+    private var kindLabel: String {
+        kind.label(language)
+    }
+
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 14) {
@@ -154,10 +160,10 @@ private struct HomeActionCard: View {
                 )
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Registrar")
+                    Text(language.text("home.action.register"))
                         .font(.caption.weight(.medium))
                         .foregroundStyle(DuoTheme.secondaryInk)
-                    Text(kind.label)
+                    Text(kindLabel)
                         .font(.headline)
                         .foregroundStyle(DuoTheme.ink)
                 }
@@ -175,7 +181,7 @@ private struct HomeActionCard: View {
             .contentShape(RoundedRectangle(cornerRadius: DuoTheme.cardRadius, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Registrar \(kind.label)")
-        .accessibilityHint("Abre o formulário de \(kind.label.lowercased()).")
+        .accessibilityLabel(language.format("home.action.registerKind.accessibility", kindLabel))
+        .accessibilityHint(language.format("home.action.registerKind.hint", kindLabel.lowercased()))
     }
 }

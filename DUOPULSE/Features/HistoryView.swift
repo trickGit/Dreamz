@@ -4,6 +4,8 @@ import SwiftUI
 struct HistoryView: View {
     @Query(sort: \ActivityEntry.performedAt, order: .reverse) private var entries: [ActivityEntry]
 
+    @Environment(\.appLanguage) private var language
+
     @State private var filter: ActivityFilter = .all
     @State private var showingStrength = false
     @State private var showingCardio = false
@@ -16,22 +18,30 @@ struct HistoryView: View {
         rules.buckets(for: entries, filter: filter)
     }
 
+    private var registerStrengthTitle: String {
+        language.format("form.title.register", ActivityKind.strength.label(language))
+    }
+
+    private var registerCardioTitle: String {
+        language.format("form.title.register", ActivityKind.cardio.label(language))
+    }
+
     private var filterEmptyTitle: String {
         switch filter {
-        case .all: return "Nenhuma atividade"
-        case .strength: return "Nenhuma atividade de Força"
-        case .cardio: return "Nenhuma atividade de Cardio"
+        case .all: return language.text("history.filterEmpty.all.title")
+        case .strength: return language.text("history.filterEmpty.strength.title")
+        case .cardio: return language.text("history.filterEmpty.cardio.title")
         }
     }
 
     private var filterEmptyMessage: String {
         switch filter {
         case .all:
-            return "Registre seu primeiro treino para começar o histórico."
+            return language.text("history.filterEmpty.all.message")
         case .strength:
-            return "Existem atividades no histórico, mas nenhuma de força. Ajuste o filtro ou registre um treino de força."
+            return language.text("history.filterEmpty.strength.message")
         case .cardio:
-            return "Existem atividades no histórico, mas nenhuma de cardio. Ajuste o filtro ou registre uma atividade de cardio."
+            return language.text("history.filterEmpty.cardio.message")
         }
     }
 
@@ -45,24 +55,30 @@ struct HistoryView: View {
                 }
             }
             .background(DuoTheme.background.ignoresSafeArea())
-            .navigationTitle("Histórico")
+            .navigationTitle(language.text("history.title"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Button {
                             showingStrength = true
                         } label: {
-                            Label("Registrar Força", systemImage: ActivityKind.strength.symbolName)
+                            Label(
+                                registerStrengthTitle,
+                                systemImage: ActivityKind.strength.symbolName
+                            )
                         }
                         Button {
                             showingCardio = true
                         } label: {
-                            Label("Registrar Cardio", systemImage: ActivityKind.cardio.symbolName)
+                            Label(
+                                registerCardioTitle,
+                                systemImage: ActivityKind.cardio.symbolName
+                            )
                         }
                     } label: {
                         Image(systemName: "plus")
                     }
-                    .accessibilityLabel("Registrar atividade")
+                    .accessibilityLabel(language.text("history.action.register"))
                 }
             }
             .sheet(isPresented: $showingStrength) {
@@ -78,9 +94,9 @@ struct HistoryView: View {
     private var historyList: some View {
         List {
             Section {
-                Picker("Filtro", selection: $filter) {
+                Picker(language.text("history.filter.label"), selection: $filter) {
                     ForEach(ActivityFilter.allCases) { option in
-                        Text(option.label).tag(option)
+                        Text(option.label(language)).tag(option)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -108,7 +124,7 @@ struct HistoryView: View {
                         }
                     } header: {
                         HStack(spacing: 8) {
-                            Text(rules.dayTitle(for: bucket.day))
+                            Text(rules.dayTitle(for: bucket.day, locale: language.locale))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(DuoTheme.ink)
 
@@ -136,18 +152,18 @@ struct HistoryView: View {
                     size: 64
                 )
 
-                Text("Seu diário começa aqui")
+                Text(language.text("history.empty.title"))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(DuoTheme.ink)
 
-                Text("Registre uma sessão de força ou cardio. O histórico guarda cada passo, sem cobrança.")
+                Text(language.text("history.empty.message"))
                     .font(.subheadline)
                     .foregroundStyle(DuoTheme.secondaryInk)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 320)
 
                 VStack(spacing: 10) {
-                    Button("Registrar Força") {
+                    Button(registerStrengthTitle) {
                         showingStrength = true
                     }
                     .buttonStyle(
@@ -157,7 +173,7 @@ struct HistoryView: View {
                         )
                     )
 
-                    Button("Registrar Cardio") {
+                    Button(registerCardioTitle) {
                         showingCardio = true
                     }
                     .buttonStyle(
@@ -197,7 +213,7 @@ struct HistoryView: View {
                 .multilineTextAlignment(.center)
 
             if filter != .all {
-                Button("Mostrar todas") {
+                Button(language.text("history.action.showAll")) {
                     filter = .all
                 }
                 .buttonStyle(
@@ -217,7 +233,13 @@ struct HistoryView: View {
 private struct HistoryRow: View {
     let entry: ActivityEntry
 
+    @Environment(\.appLanguage) private var language
+
     private let rules = DateRules()
+
+    private var details: String {
+        "\(AppFormatting.minutes(entry.durationMinutes, in: language)) · \(entry.intensity.label(language))"
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -229,17 +251,17 @@ private struct HistoryRow: View {
             )
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(entry.summaryTitle)
+                Text(entry.summaryTitle(in: language))
                     .font(.headline)
                     .foregroundStyle(DuoTheme.ink)
-                Text("\(entry.durationMinutes) min · \(entry.intensity.label)")
+                Text(details)
                     .font(.caption)
                     .foregroundStyle(DuoTheme.secondaryInk)
             }
 
             Spacer(minLength: 8)
 
-            Text(rules.timeTitle(for: entry.performedAt))
+            Text(rules.timeTitle(for: entry.performedAt, locale: language.locale))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(DuoTheme.secondaryInk)
         }

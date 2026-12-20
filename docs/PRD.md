@@ -33,7 +33,8 @@ Pessoas que praticam modalidades variadas e querem acompanhar a rotina sem depen
 - Exibir somente dados reais registrados, sem estatísticas fictícias.
 
 ### Ajustes
-- Meta semanal (padrão: cinco atividades), unidade de distância (km), aparência (Sistema, Claro ou Escuro), informações e versão do aplicativo.
+- Idioma da interface: português, inglês ou coreano. A escolha manual é salva localmente; antes da escolha, seguir o idioma do sistema quando suportado.
+- Meta semanal (padrão: cinco atividades), distância em quilômetros, aparência (Sistema, Claro ou Escuro), informações e versão do aplicativo.
 
 ## Regras de negócio
 

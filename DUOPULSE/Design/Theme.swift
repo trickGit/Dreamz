@@ -90,20 +90,24 @@ struct DuoIconBadge: View {
 }
 
 struct DoubleDayBadge: View {
+    @Environment(\.appLanguage) private var language
+
     var body: some View {
-        Label("Dia duplo", systemImage: "circle.grid.2x2.fill")
+        Label(language.text("badge.doubleDay"), systemImage: "circle.grid.2x2.fill")
             .font(.caption2.weight(.semibold))
             .foregroundStyle(DuoTheme.doubleDay)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(DuoTheme.doubleDaySoft, in: Capsule())
-            .accessibilityLabel("Dia duplo: força e cardio no mesmo dia")
+            .accessibilityLabel(language.text("badge.doubleDay.accessibility"))
     }
 }
 
 struct OptionalBadge: View {
+    @Environment(\.appLanguage) private var language
+
     var body: some View {
-        Text("opcional")
+        Text(language.text("common.optional"))
             .font(.caption2.weight(.medium))
             .foregroundStyle(DuoTheme.secondaryInk)
             .textCase(nil)

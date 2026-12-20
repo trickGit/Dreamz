@@ -8,6 +8,7 @@ struct ActivityFormView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appLanguage) private var language
 
     let mode: Mode
 
@@ -47,8 +48,10 @@ struct ActivityFormView: View {
 
     private var title: String {
         switch mode {
-        case .create(let kind): return "Registrar \(kind.label)"
-        case .edit(let entry): return "Editar \(entry.kind.label)"
+        case .create(let kind):
+            return language.format("form.title.register", kind.label(language))
+        case .edit(let entry):
+            return language.format("form.title.edit", entry.kind.label(language))
         }
     }
 
@@ -78,9 +81,9 @@ struct ActivityFormView: View {
     }
 
     private var validationMessages: [String] {
-        var messages = candidate.validationErrors()
+        var messages = candidate.validationErrors(now: Date(), language: language)
         if hasInvalidDistanceText {
-            messages.append("Informe uma distância válida (ex.: 5,2).")
+            messages.append(language.text("validation.distanceTextInvalid"))
         }
         return messages
     }
@@ -88,9 +91,9 @@ struct ActivityFormView: View {
     private var kindHint: String {
         switch draft.kind {
         case .strength:
-            return "Escolha os grupos musculares trabalhados."
+            return language.text("form.hint.strength")
         case .cardio:
-            return "Escolha a modalidade e, se quiser, a distância."
+            return language.text("form.hint.cardio")
         }
     }
 
@@ -107,7 +110,7 @@ struct ActivityFormView: View {
                         )
 
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(draft.kind.label)
+                            Text(draft.kind.label(language))
                                 .font(.headline)
                                 .foregroundStyle(DuoTheme.ink)
                             Text(kindHint)
@@ -123,32 +126,32 @@ struct ActivityFormView: View {
                             tint: draft.kind.accentColor
                         )
                     } else {
-                        Picker("Modalidade", selection: $draft.cardioType) {
-                            Text("Selecione").tag(nil as CardioType?)
+                        Picker(language.text("form.modality"), selection: $draft.cardioType) {
+                            Text(language.text("form.cardio.placeholder")).tag(nil as CardioType?)
                             ForEach(CardioType.allCases, id: \.self) { type in
-                                Text(type.label).tag(type as CardioType?)
+                                Text(type.label(language)).tag(type as CardioType?)
                             }
                         }
                     }
                 } header: {
-                    sectionHeader("Atividade")
+                    sectionHeader(language.text("form.section.activity"))
                 }
                 .listRowBackground(DuoTheme.surface)
 
                 Section {
-                    TextField("Duração em minutos", text: $durationText)
+                    TextField(language.text("form.duration"), text: $durationText)
                         .keyboardType(.numberPad)
 
-                    Picker("Intensidade", selection: $draft.intensity) {
+                    Picker(language.text("form.intensity"), selection: $draft.intensity) {
                         ForEach(Intensity.allCases, id: \.self) { intensity in
-                            Text(intensity.label).tag(intensity)
+                            Text(intensity.label(language)).tag(intensity)
                         }
                     }
                     .pickerStyle(.segmented)
                     .tint(DuoTheme.primary)
 
                     DatePicker(
-                        "Data e hora",
+                        language.text("form.datetime"),
                         selection: $draft.performedAt,
                         in: ...Date(),
                         displayedComponents: [.date, .hourAndMinute]
@@ -156,18 +159,18 @@ struct ActivityFormView: View {
 
                     if draft.kind == .cardio {
                         HStack(spacing: 8) {
-                            Text("Distância")
+                            Text(language.text("form.distance"))
                             OptionalBadge()
                             Spacer(minLength: 8)
-                            TextField("0,0", text: $distanceText)
+                            TextField(language.text("form.distance.placeholder"), text: $distanceText)
                                 .keyboardType(.decimalPad)
                                 .multilineTextAlignment(.trailing)
-                            Text("km")
+                            Text(language.text("form.distance.unit"))
                                 .foregroundStyle(DuoTheme.secondaryInk)
                         }
                     }
                 } header: {
-                    sectionHeader("Detalhes")
+                    sectionHeader(language.text("form.section.details"))
                 }
                 .listRowBackground(DuoTheme.surface)
 
@@ -185,7 +188,7 @@ struct ActivityFormView: View {
                         )
                 } header: {
                     HStack {
-                        sectionHeader("Observações")
+                        sectionHeader(language.text("form.section.notes"))
                         Spacer()
                         OptionalBadge()
                     }
@@ -194,7 +197,7 @@ struct ActivityFormView: View {
                 .listRowBackground(DuoTheme.surface)
 
                 Section {
-                    Text("Obrigatórios: duração, grupo muscular (força) e modalidade (cardio). Distância e observações são opcionais e não impedem o salvamento. Datas futuras não são permitidas.")
+                    Text(language.text("form.footer.rules"))
                         .font(.caption)
                         .foregroundStyle(DuoTheme.secondaryInk)
                 }
@@ -207,20 +210,20 @@ struct ActivityFormView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button(language.text("form.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Salvar") { save() }
+                    Button(language.text("form.save")) { save() }
                         .fontWeight(.semibold)
                 }
             }
-            .alert("Revise os campos", isPresented: $showingValidation) {
-                Button("OK", role: .cancel) {}
+            .alert(language.text("form.validation.title"), isPresented: $showingValidation) {
+                Button(language.text("common.ok"), role: .cancel) {}
             } message: {
                 Text(validationMessages.joined(separator: " "))
             }
-            .alert("Erro ao salvar", isPresented: errorAlertBinding) {
-                Button("OK", role: .cancel) {}
+            .alert(language.text("form.saveError.title"), isPresented: errorAlertBinding) {
+                Button(language.text("common.ok"), role: .cancel) {}
             } message: {
                 Text(errorMessage ?? "")
             }
@@ -269,6 +272,8 @@ private struct MuscleGroupSelection: View {
     @Binding var selection: [MuscleGroup]
     let tint: Color
 
+    @Environment(\.appLanguage) private var language
+
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 120))], spacing: 8) {
             ForEach(MuscleGroup.allCases, id: \.self) { group in
@@ -281,7 +286,7 @@ private struct MuscleGroupSelection: View {
                     }
                 } label: {
                     HStack(spacing: 6) {
-                        Text(group.label)
+                        Text(group.label(language))
                             .font(.subheadline.weight(isSelected ? .semibold : .regular))
                         if isSelected {
                             Image(systemName: "checkmark")
@@ -302,7 +307,7 @@ private struct MuscleGroupSelection: View {
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(group.label)
+                .accessibilityLabel(group.label(language))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }

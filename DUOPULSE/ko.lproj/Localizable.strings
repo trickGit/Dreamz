@@ -1,0 +1,145 @@
+/* 탭 */
+"tab.home" = "홈";
+"tab.history" = "기록";
+"tab.statistics" = "통계";
+"tab.settings" = "설정";
+
+/* 준비 중 영역 및 저장 실패 */
+"placeholder.message" = "이 영역은 아직 준비 중이에요. 그동안 홈과 기록에서 활동을 등록하고 확인해 보세요.";
+"placeholder.nextIncrement" = "다음 업데이트";
+"store.failure.title" = "저장 공간을 사용할 수 없어요";
+"store.failure.message" = "DUOPULSE의 로컬 데이터를 열지 못했습니다. 앱을 다시 열어 다시 시도해 주세요.";
+
+/* 도메인 유형 */
+"activity.kind.strength" = "근력";
+"activity.kind.cardio" = "유산소";
+"intensity.light" = "가볍게";
+"intensity.normal" = "보통";
+"intensity.intense" = "강하게";
+"muscle.chest" = "가슴";
+"muscle.back" = "등";
+"muscle.shoulders" = "어깨";
+"muscle.biceps" = "이두";
+"muscle.triceps" = "삼두";
+"muscle.legs" = "다리";
+"muscle.abs" = "복부";
+"muscle.fullBody" = "전신";
+"muscle.other" = "기타";
+"cardio.running" = "달리기";
+"cardio.walking" = "걷기";
+"cardio.treadmill" = "트레드밀";
+"cardio.cycling" = "자전거";
+"cardio.elliptical" = "일립티컬";
+"cardio.other" = "기타";
+"filter.all" = "전체";
+
+/* 유효성 검사 */
+"validation.durationPositive" = "운동 시간은 0보다 커야 합니다.";
+"validation.futureDate" = "미래 날짜로는 활동을 등록할 수 없습니다.";
+"validation.muscleRequired" = "근육 부위를 하나 이상 선택해 주세요.";
+"validation.cardioRequired" = "유산소 운동 종류를 선택해 주세요.";
+"validation.distanceInvalid" = "0 이상의 올바른 거리를 입력해 주세요.";
+"validation.distanceTextInvalid" = "올바른 거리를 입력해 주세요 (예: 5.2).";
+
+/* 홈 */
+"home.greeting.morning" = "좋은 아침이에요";
+"home.greeting.afternoon" = "좋은 오후예요";
+"home.greeting.evening" = "좋은 저녁이에요";
+"home.greeting.message" = "%@! 함께해 주셔서 반가워요.";
+"home.today.intro" = "오늘의 움직임을 기록해 보세요. 서두르지 않아도 괜찮아요. 모든 세션이 소중해요.";
+"home.section.prompt" = "오늘은 어떻게 움직이고 싶으세요?";
+"home.action.register" = "등록";
+"home.action.registerKind.accessibility" = "%@ 등록";
+"home.action.registerKind.hint" = "%@ 입력 양식을 엽니다.";
+"home.rest.title" = "휴식도 루틴의 일부예요";
+"home.rest.message" = "하고 싶을 때 기록해 보세요. 기록에는 모든 세션이 남아요.";
+
+/* 기록 */
+"history.title" = "기록";
+"history.filter.label" = "필터";
+"history.empty.title" = "기록은 여기에서 시작돼요";
+"history.empty.message" = "근력이나 유산소 운동을 기록해 보세요. 기록이 모든 걸음을 조용히 담아 둘게요.";
+"history.filterEmpty.all.title" = "활동이 없어요";
+"history.filterEmpty.strength.title" = "근력 활동이 없어요";
+"history.filterEmpty.cardio.title" = "유산소 활동이 없어요";
+"history.filterEmpty.all.message" = "첫 운동을 기록하면 기록이 시작돼요.";
+"history.filterEmpty.strength.message" = "기록에 활동이 있지만 근력 활동은 아직 없어요. 필터를 바꾸거나 근력 운동을 기록해 보세요.";
+"history.filterEmpty.cardio.message" = "기록에 활동이 있지만 유산소 활동은 아직 없어요. 필터를 바꾸거나 유산소 활동을 기록해 보세요.";
+"history.action.showAll" = "전체 보기";
+"history.action.register" = "활동 등록";
+
+/* 구성 요소 */
+"badge.doubleDay" = "더블 데이";
+"badge.doubleDay.accessibility" = "더블 데이: 같은 날 근력과 유산소 운동";
+"common.optional" = "선택";
+"common.ok" = "확인";
+
+/* 숫자와 단위 */
+"format.duration" = "%@분";
+"format.distance" = "%@ km";
+"format.weeklyGoal.one" = "%@개 활동";
+"format.weeklyGoal.other" = "%@개 활동";
+
+/* 입력 양식 */
+"form.title.register" = "%@ 등록";
+"form.title.edit" = "%@ 수정";
+"form.hint.strength" = "운동한 근육 부위를 선택해 주세요.";
+"form.hint.cardio" = "운동 종류를 고르고 원하면 거리도 입력해 주세요.";
+"form.section.activity" = "활동";
+"form.section.details" = "상세 정보";
+"form.section.notes" = "메모";
+"form.modality" = "운동 종류";
+"form.cardio.placeholder" = "선택";
+"form.intensity" = "강도";
+"form.duration" = "운동 시간(분)";
+"form.datetime" = "날짜 및 시간";
+"form.distance" = "거리";
+"form.distance.placeholder" = "0.0";
+"form.distance.unit" = "km";
+"form.footer.rules" = "필수 항목: 운동 시간, 근육 부위(근력), 운동 종류(유산소). 거리와 메모는 선택 항목이며 저장을 막지 않아요. 미래 날짜는 선택할 수 없어요.";
+"form.cancel" = "취소";
+"form.save" = "저장";
+"form.validation.title" = "입력 내용을 확인해 주세요";
+"form.saveError.title" = "저장할 수 없어요";
+
+/* 상세 */
+"detail.edit" = "수정";
+"detail.delete.title" = "이 활동을 삭제할까요?";
+"detail.delete.button" = "삭제";
+"detail.delete.message" = "활동이 기록에서 삭제되며 되돌릴 수 없어요.";
+"detail.deleteError.title" = "삭제할 수 없어요";
+"detail.deleteActivity" = "활동 삭제";
+"detail.field.date" = "날짜";
+"detail.field.time" = "시간";
+"detail.field.duration" = "운동 시간";
+"detail.field.intensity" = "강도";
+"detail.field.modality" = "운동 종류";
+"detail.field.distance" = "거리";
+"detail.section.muscleGroups" = "근육 부위";
+"detail.section.cardio" = "유산소";
+"detail.section.notes" = "메모";
+"detail.section.details" = "상세 정보";
+"detail.noNotes" = "메모가 없어요.";
+
+/* 설정 */
+"settings.title" = "설정";
+"settings.language.title" = "언어";
+"settings.language.system" = "시스템";
+"settings.language.footer" = "지원되는 경우 시스템 언어를 따르며, 직접 선택한 언어는 이 기기에만 저장돼요.";
+"settings.appearance.title" = "화면 모드";
+"settings.appearance.system" = "시스템";
+"settings.appearance.light" = "밝게";
+"settings.appearance.dark" = "어둡게";
+"settings.appearance.footer" = "시스템은 기기의 화면 모드 설정을 따라요.";
+"settings.goal.title" = "주간 목표";
+"settings.goal.footer" = "주 1~14개 활동. 월요일부터 일요일까지 등록한 활동 수를 세며, 휴식일은 실패로 보지 않아요.";
+"settings.distance.title" = "거리";
+"settings.distance.unitTitle" = "거리 단위";
+"settings.distance.value" = "킬로미터 (km)";
+"settings.distance.footer" = "유산소 활동의 거리는 참고 정보이며 킬로미터(km) 단위로만 사용해요.";
+"settings.section.about" = "정보";
+"settings.about.tagline" = "Move. Track. Improve.";
+"settings.about.description" = "근력과 유산소 운동을 한곳에 기록하는 개인 운동 일지예요.";
+"settings.about.versionTitle" = "버전";
+"settings.section.localStorage" = "로컬 저장";
+"settings.storage.notice" = "활동, 메모, 설정은 이 기기에만 저장돼요. DUOPULSE는 계정, 클라우드, 동기화를 사용하지 않아요. 앱을 삭제하면 이 데이터도 삭제돼요.";

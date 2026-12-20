@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct DUOPULSEApp: App {
     private let container: ModelContainer?
+    @StateObject private var preferences = PreferencesStore()
 
     init() {
         do {
@@ -16,22 +17,30 @@ struct DUOPULSEApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let container {
-                RootTabView()
-                    .modelContainer(container)
-            } else {
-                StoreFailureView()
+            Group {
+                if let container {
+                    RootTabView()
+                        .modelContainer(container)
+                } else {
+                    StoreFailureView()
+                }
             }
+            .environmentObject(preferences)
+            .environment(\.appLanguage, preferences.resolvedLanguage)
+            .environment(\.locale, preferences.resolvedLanguage.locale)
+            .preferredColorScheme(preferences.appearance.colorScheme)
         }
     }
 }
 
 private struct StoreFailureView: View {
+    @Environment(\.appLanguage) private var language
+
     var body: some View {
         ContentUnavailableView {
-            Label("Armazenamento indisponível", systemImage: "exclamationmark.triangle")
+            Label(language.text("store.failure.title"), systemImage: "exclamationmark.triangle")
         } description: {
-            Text("Não foi possível abrir os dados locais do DUOPULSE. Reabra o aplicativo para tentar novamente.")
+            Text(language.text("store.failure.message"))
         }
     }
 }

@@ -7,11 +7,13 @@ enum ActivityFilter: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var label: String {
+    var label: String { label(.ptBR) }
+
+    func label(_ language: AppLanguage) -> String {
         switch self {
-        case .all: return "Todas"
-        case .strength: return "Força"
-        case .cardio: return "Cardio"
+        case .all: return language.text("filter.all")
+        case .strength: return language.text("activity.kind.strength")
+        case .cardio: return language.text("activity.kind.cardio")
         }
     }
 

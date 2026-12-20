@@ -4,35 +4,37 @@
 - [x] Preparar a estrutura do repositório e instruções para agentes.
 - [x] Documentar visão, público-alvo, funcionalidades planejadas da V1 e regras de negócio.
 - [x] Registrar direção técnica, visual e roteiro do projeto.
+- [x] Criar projeto Xcode iOS 17, modelo SwiftData `ActivityEntry` e target `DUOPULSETests`.
+- [x] Registrar força com grupos musculares múltiplos, duração, intensidade, data/hora e notas opcionais.
+- [x] Registrar cardio com modalidade, duração, distância opcional, intensidade, data/hora e notas opcionais.
+- [x] Criar histórico cronológico agrupado por data, filtros, detalhes, edição, exclusão e selo de dia duplo.
+- [x] Atualizar identidade visual acolhedora com tokens claro/escuro em `DUOPULSE/Design/Theme.swift`.
+- [x] Criar aba Ajustes com idioma (PT/EN/KO + sistema), meta semanal (`1...14`, padrão `5`), distância informativa em `km`, aparência (`Sistema`/`Claro`/`Escuro`), Sobre/versão e aviso de armazenamento local.
 
 ## Pendente
+
+### Validação desta retomada (Xcode 15.2 / iPhone 15 iOS 17.2)
+- [x] Executar `xcodebuild test` na suíte completa: 46 testes, 0 falhas.
+- [x] Confirmar no app compilado os recursos `pt-BR.lproj`, `en.lproj` e `ko.lproj`.
+- [x] Conferir visualmente Ajustes em inglês com tema escuro: idioma, aparência, meta padrão 5 (faixa 1–14) e distância somente em km.
+- [ ] Repetir navegação manual de troca imediata PT/EN/KO e aparência no simulador após reinicialização estável; a captura de inglês/escuro foi feita, mas o Simulator ficou sem responder durante a navegação seguinte.
 
 ### 1. Repositório e documentação
 - [ ] Revisar e aprovar decisões de produto ainda abertas.
 
 ### 2. Design visual e protótipos
-- [ ] Prototipar as telas e fluxos da V1.
-- [ ] Definir variações claro/escuro e validar acessibilidade.
+- [ ] Validar variações claro/escuro, Dynamic Type e truncamento em PT/EN/KO nas telas novas e existentes.
 
-### 3. Projeto Xcode e base técnica
-- [ ] Criar projeto iOS 17 em fase autorizada.
-- [ ] Definir modelos SwiftData e estratégia de persistência/migração.
-- [ ] Preparar navegação e testes XCTest.
-
-### 4. Funcionalidades principais
-- [ ] Construir início com progresso, meta padrão de cinco atividades, distribuição e ações rápidas.
-- [ ] Registrar força com grupos musculares múltiplos, duração, intensidade, data/hora e notas opcionais.
-- [ ] Registrar cardio com modalidade, duração, distância opcional, intensidade, data/hora e notas opcionais.
-- [ ] Criar histórico cronológico agrupado por data, filtros, detalhes, edição e exclusão.
+### 3. Funcionalidades principais
+- [ ] Evoluir Início com progresso semanal real (consumindo `weeklyGoal`), distribuição e atividades recentes.
 - [ ] Criar estatísticas semanais/mensais, horas, contagens, distância, dias duplos e gráficos com dados reais.
-- [ ] Criar ajustes de meta, unidade km e aparência Sistema/Claro/Escuro.
 
-### 5. Testes e refinamento
-- [ ] Testar semana segunda-domingo, meta por atividade, fuso local e classificação de dia duplo.
-- [ ] Testar descanso, campos opcionais, datas retroativas, edição, exclusão e persistência.
+### 4. Testes e refinamento
+- [ ] Revalidar regras de semana segunda-domingo, meta por atividade, fuso local e classificação de dia duplo no Início e Estatísticas.
+- [ ] Validar manualmente em simulador exclusão, edição, aparência e troca de idioma em PT/EN/KO.
 - [ ] Refinar acessibilidade, estados vazios e desempenho.
 
-### 6. Lançamento V1
+### 5. Lançamento V1
 - [ ] Aprovar checklist de lançamento e preparar distribuição.
 
 ## Fora da V1 sem aprovação explícita

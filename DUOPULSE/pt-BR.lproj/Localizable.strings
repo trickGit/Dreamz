@@ -1,0 +1,145 @@
+/* Abas */
+"tab.home" = "Início";
+"tab.history" = "Histórico";
+"tab.statistics" = "Estatísticas";
+"tab.settings" = "Ajustes";
+
+/* Área provisória e falha de armazenamento */
+"placeholder.message" = "Esta área ainda está sendo preparada. Enquanto isso, registre e consulte suas atividades no Início e no Histórico.";
+"placeholder.nextIncrement" = "Próximo incremento";
+"store.failure.title" = "Armazenamento indisponível";
+"store.failure.message" = "Não foi possível abrir os dados locais do DUOPULSE. Reabra o aplicativo para tentar novamente.";
+
+/* Tipos de domínio */
+"activity.kind.strength" = "Força";
+"activity.kind.cardio" = "Cardio";
+"intensity.light" = "Leve";
+"intensity.normal" = "Normal";
+"intensity.intense" = "Intensa";
+"muscle.chest" = "Peito";
+"muscle.back" = "Costas";
+"muscle.shoulders" = "Ombros";
+"muscle.biceps" = "Bíceps";
+"muscle.triceps" = "Tríceps";
+"muscle.legs" = "Pernas";
+"muscle.abs" = "Abdômen";
+"muscle.fullBody" = "Corpo inteiro";
+"muscle.other" = "Outro";
+"cardio.running" = "Corrida";
+"cardio.walking" = "Caminhada";
+"cardio.treadmill" = "Esteira";
+"cardio.cycling" = "Ciclismo";
+"cardio.elliptical" = "Elíptico";
+"cardio.other" = "Outro";
+"filter.all" = "Todas";
+
+/* Validação */
+"validation.durationPositive" = "Informe uma duração maior que zero.";
+"validation.futureDate" = "Não é possível registrar uma atividade com data futura.";
+"validation.muscleRequired" = "Selecione ao menos um grupo muscular.";
+"validation.cardioRequired" = "Selecione a modalidade de cardio.";
+"validation.distanceInvalid" = "Informe uma distância válida (maior ou igual a zero).";
+"validation.distanceTextInvalid" = "Informe uma distância válida (ex.: 5,2).";
+
+/* Início */
+"home.greeting.morning" = "Bom dia";
+"home.greeting.afternoon" = "Boa tarde";
+"home.greeting.evening" = "Boa noite";
+"home.greeting.message" = "%@, que bom ter você aqui.";
+"home.today.intro" = "Registre seu movimento de hoje. Sem pressa e sem cobrança: cada sessão conta.";
+"home.section.prompt" = "Como você quer se mover hoje?";
+"home.action.register" = "Registrar";
+"home.action.registerKind.accessibility" = "Registrar %@";
+"home.action.registerKind.hint" = "Abre o formulário de %@.";
+"home.rest.title" = "Descanso também faz parte";
+"home.rest.message" = "Registre quando fizer sentido para você. O histórico guarda cada sessão.";
+
+/* Histórico */
+"history.title" = "Histórico";
+"history.filter.label" = "Filtro";
+"history.empty.title" = "Seu diário começa aqui";
+"history.empty.message" = "Registre uma sessão de força ou cardio. O histórico guarda cada passo, sem cobrança.";
+"history.filterEmpty.all.title" = "Nenhuma atividade";
+"history.filterEmpty.strength.title" = "Nenhuma atividade de Força";
+"history.filterEmpty.cardio.title" = "Nenhuma atividade de Cardio";
+"history.filterEmpty.all.message" = "Registre seu primeiro treino para começar o histórico.";
+"history.filterEmpty.strength.message" = "Existem atividades no histórico, mas nenhuma de força. Ajuste o filtro ou registre um treino de força.";
+"history.filterEmpty.cardio.message" = "Existem atividades no histórico, mas nenhuma de cardio. Ajuste o filtro ou registre uma atividade de cardio.";
+"history.action.showAll" = "Mostrar todas";
+"history.action.register" = "Registrar atividade";
+
+/* Componentes */
+"badge.doubleDay" = "Dia duplo";
+"badge.doubleDay.accessibility" = "Dia duplo: força e cardio no mesmo dia";
+"common.optional" = "opcional";
+"common.ok" = "OK";
+
+/* Números e unidades */
+"format.duration" = "%@ min";
+"format.distance" = "%@ km";
+"format.weeklyGoal.one" = "%@ atividade";
+"format.weeklyGoal.other" = "%@ atividades";
+
+/* Formulário */
+"form.title.register" = "Registrar %@";
+"form.title.edit" = "Editar %@";
+"form.hint.strength" = "Escolha os grupos musculares trabalhados.";
+"form.hint.cardio" = "Escolha a modalidade e, se quiser, a distância.";
+"form.section.activity" = "Atividade";
+"form.section.details" = "Detalhes";
+"form.section.notes" = "Observações";
+"form.modality" = "Modalidade";
+"form.cardio.placeholder" = "Selecione";
+"form.intensity" = "Intensidade";
+"form.duration" = "Duração em minutos";
+"form.datetime" = "Data e hora";
+"form.distance" = "Distância";
+"form.distance.placeholder" = "0,0";
+"form.distance.unit" = "km";
+"form.footer.rules" = "Obrigatórios: duração, grupo muscular (força) e modalidade (cardio). Distância e observações são opcionais e não impedem o salvamento. Datas futuras não são permitidas.";
+"form.cancel" = "Cancelar";
+"form.save" = "Salvar";
+"form.validation.title" = "Revise os campos";
+"form.saveError.title" = "Erro ao salvar";
+
+/* Detalhe */
+"detail.edit" = "Editar";
+"detail.delete.title" = "Excluir esta atividade?";
+"detail.delete.button" = "Excluir";
+"detail.delete.message" = "A atividade será removida do histórico. Esta ação não pode ser desfeita.";
+"detail.deleteError.title" = "Erro ao excluir";
+"detail.deleteActivity" = "Excluir atividade";
+"detail.field.date" = "Data";
+"detail.field.time" = "Hora";
+"detail.field.duration" = "Duração";
+"detail.field.intensity" = "Intensidade";
+"detail.field.modality" = "Modalidade";
+"detail.field.distance" = "Distância";
+"detail.section.muscleGroups" = "Grupos musculares";
+"detail.section.cardio" = "Cardio";
+"detail.section.notes" = "Observações";
+"detail.section.details" = "Detalhes";
+"detail.noNotes" = "Sem observações.";
+
+/* Ajustes */
+"settings.title" = "Ajustes";
+"settings.language.title" = "Idioma";
+"settings.language.system" = "Sistema";
+"settings.language.footer" = "A interface segue o idioma do sistema quando disponível. A escolha manual é salva apenas neste dispositivo.";
+"settings.appearance.title" = "Aparência";
+"settings.appearance.system" = "Sistema";
+"settings.appearance.light" = "Claro";
+"settings.appearance.dark" = "Escuro";
+"settings.appearance.footer" = "Sistema acompanha a aparência do dispositivo.";
+"settings.goal.title" = "Meta semanal";
+"settings.goal.footer" = "De 1 a 14 atividades por semana. A meta conta atividades registradas de segunda a domingo; dias de descanso nunca são tratados como falha.";
+"settings.distance.title" = "Distância";
+"settings.distance.unitTitle" = "Unidade de distância";
+"settings.distance.value" = "Quilômetros (km)";
+"settings.distance.footer" = "A distância das atividades de cardio é informativa e usada somente em quilômetros (km).";
+"settings.section.about" = "Sobre";
+"settings.about.tagline" = "Move. Track. Improve.";
+"settings.about.description" = "Um diário pessoal para registrar força e cardio em um só lugar.";
+"settings.about.versionTitle" = "Versão";
+"settings.section.localStorage" = "Armazenamento local";
+"settings.storage.notice" = "Suas atividades, observações e preferências ficam salvas somente neste dispositivo. O DUOPULSE não usa conta, nuvem nem sincronização. Se o aplicativo for removido, esses dados são apagados.";

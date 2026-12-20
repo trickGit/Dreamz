@@ -4,6 +4,7 @@ import SwiftUI
 struct ActivityDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appLanguage) private var language
 
     let entry: ActivityEntry
 
@@ -31,29 +32,29 @@ struct ActivityDetailView: View {
             }
         }
         .background(DuoTheme.background.ignoresSafeArea())
-        .navigationTitle(snapshot.summaryTitle)
+        .navigationTitle(snapshot.summaryTitle(in: language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(DuoTheme.interactive)
         .toolbar {
             if !isDeleted {
-                Button("Editar") { showingEdit = true }
+                Button(language.text("detail.edit")) { showingEdit = true }
             }
         }
         .confirmationDialog(
-            "Excluir esta atividade?",
+            language.text("detail.delete.title"),
             isPresented: $showingDeleteConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Excluir", role: .destructive) { delete() }
-            Button("Cancelar", role: .cancel) {}
+            Button(language.text("detail.delete.button"), role: .destructive) { delete() }
+            Button(language.text("form.cancel"), role: .cancel) {}
         } message: {
-            Text("A atividade será removida do histórico. Esta ação não pode ser desfeita.")
+            Text(language.text("detail.delete.message"))
         }
         .sheet(isPresented: $showingEdit, onDismiss: refreshSnapshot) {
             ActivityFormView(mode: .edit(entry))
         }
-        .alert("Erro ao excluir", isPresented: errorAlertBinding) {
-            Button("OK", role: .cancel) {}
+        .alert(language.text("detail.deleteError.title"), isPresented: errorAlertBinding) {
+            Button(language.text("common.ok"), role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
         }
@@ -71,10 +72,10 @@ struct ActivityDetailView: View {
                     )
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(snapshot.summaryTitle)
+                        Text(snapshot.summaryTitle(in: language))
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(DuoTheme.ink)
-                        Text("\(snapshot.kind.label) · \(rules.dayTitle(for: snapshot.performedAt))")
+                        Text(headerSubtitle)
                             .font(.subheadline)
                             .foregroundStyle(DuoTheme.secondaryInk)
                     }
@@ -84,52 +85,70 @@ struct ActivityDetailView: View {
             .listRowBackground(DuoTheme.surface)
 
             Section {
-                LabeledContent("Data", value: rules.dayTitle(for: snapshot.performedAt))
-                LabeledContent("Hora", value: rules.timeTitle(for: snapshot.performedAt))
-                LabeledContent("Duração", value: "\(snapshot.durationMinutes) min")
-                LabeledContent("Intensidade", value: snapshot.intensity.label)
+                LabeledContent(
+                    language.text("detail.field.date"),
+                    value: rules.dayTitle(for: snapshot.performedAt, locale: language.locale)
+                )
+                LabeledContent(
+                    language.text("detail.field.time"),
+                    value: rules.timeTitle(for: snapshot.performedAt, locale: language.locale)
+                )
+                LabeledContent(
+                    language.text("detail.field.duration"),
+                    value: AppFormatting.minutes(snapshot.durationMinutes, in: language)
+                )
+                LabeledContent(
+                    language.text("detail.field.intensity"),
+                    value: snapshot.intensity.label(language)
+                )
             } header: {
-                sectionHeader("Detalhes")
+                sectionHeader(language.text("detail.section.details"))
             }
             .listRowBackground(DuoTheme.surface)
 
             if snapshot.kind == .strength {
                 Section {
                     ForEach(snapshot.muscleGroups, id: \.self) { group in
-                        Text(group.label)
+                        Text(group.label(language))
                             .foregroundStyle(DuoTheme.ink)
                     }
                 } header: {
-                    sectionHeader("Grupos musculares")
+                    sectionHeader(language.text("detail.section.muscleGroups"))
                 }
                 .listRowBackground(DuoTheme.surface)
             } else {
                 Section {
-                    LabeledContent("Modalidade", value: snapshot.cardioType?.label ?? "—")
+                    LabeledContent(
+                        language.text("detail.field.modality"),
+                        value: snapshot.cardioType?.label(language) ?? "—"
+                    )
                     if let distanceKm = snapshot.distanceKm {
-                        LabeledContent("Distância", value: "\(formattedDistance(distanceKm)) km")
+                        LabeledContent(
+                            language.text("detail.field.distance"),
+                            value: AppFormatting.distanceKm(distanceKm, in: language)
+                        )
                     }
                 } header: {
-                    sectionHeader("Cardio")
+                    sectionHeader(language.text("detail.section.cardio"))
                 }
                 .listRowBackground(DuoTheme.surface)
             }
 
             Section {
                 if let notes = snapshot.notes {
-                    Text(notes)
+                    Text(verbatim: notes)
                         .foregroundStyle(DuoTheme.ink)
                 } else {
-                    Text("Sem observações.")
+                    Text(language.text("detail.noNotes"))
                         .foregroundStyle(DuoTheme.secondaryInk)
                 }
             } header: {
-                sectionHeader("Observações")
+                sectionHeader(language.text("detail.section.notes"))
             }
             .listRowBackground(DuoTheme.surface)
 
             Section {
-                Button("Excluir atividade", role: .destructive) {
+                Button(language.text("detail.deleteActivity"), role: .destructive) {
                     showingDeleteConfirmation = true
                 }
             }
@@ -138,6 +157,12 @@ struct ActivityDetailView: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(DuoTheme.background)
+    }
+
+    private var headerSubtitle: String {
+        let kind = snapshot.kind.label(language)
+        let date = rules.dayTitle(for: snapshot.performedAt, locale: language.locale)
+        return "\(kind) · \(date)"
     }
 
     private func sectionHeader(_ title: String) -> some View {
@@ -176,12 +201,5 @@ struct ActivityDetailView: View {
             isDeleted = false
             errorMessage = error.localizedDescription
         }
-    }
-
-    private func formattedDistance(_ value: Double) -> String {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.maximumFractionDigits = 2
-        return formatter.string(from: NSNumber(value: value)) ?? String(value)
     }
 }

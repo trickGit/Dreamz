@@ -12,7 +12,6 @@ struct ActivityEntrySnapshot: Equatable {
     let muscleGroups: [MuscleGroup]
     let cardioType: CardioType?
     let distanceKm: Double?
-    let summaryTitle: String
 
     init(entry: ActivityEntry) {
         kind = entry.kind
@@ -23,6 +22,20 @@ struct ActivityEntrySnapshot: Equatable {
         muscleGroups = entry.muscleGroups
         cardioType = entry.cardioType
         distanceKm = entry.distanceKm
-        summaryTitle = entry.summaryTitle
+    }
+
+    /// Título localizado calculado na exibição, sem alterar os valores copiados.
+    func summaryTitle(in language: AppLanguage) -> String {
+        ActivitySummary.title(
+            kind: kind,
+            muscleGroups: muscleGroups,
+            cardioType: cardioType,
+            in: language
+        )
+    }
+
+    /// Atalho em português para chamadas legadas.
+    var summaryTitle: String {
+        summaryTitle(in: .ptBR)
     }
 }

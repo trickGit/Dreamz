@@ -80,4 +80,32 @@ final class ActivityValidationTests: XCTestCase {
         XCTAssertTrue(cardio.validationErrors(now: now).isEmpty)
         XCTAssertNil(strength.normalizedNotes)
     }
+
+    func testValidationMessagesFollowSelectedLanguage() {
+        let draft = ActivityDraft(
+            kind: .strength,
+            performedAt: now.addingTimeInterval(3_600),
+            durationMinutes: 0,
+            muscleGroups: []
+        )
+
+        XCTAssertEqual(
+            draft.validationErrors(now: now, language: .ptBR),
+            [
+                "Informe uma duração maior que zero.",
+                "Não é possível registrar uma atividade com data futura.",
+                "Selecione ao menos um grupo muscular."
+            ]
+        )
+
+        let english = draft.validationErrors(now: now, language: .en)
+        XCTAssertTrue(english.contains("Enter a duration greater than zero."))
+        XCTAssertTrue(english.contains("Future dates can't be used for an activity."))
+        XCTAssertTrue(english.contains("Select at least one muscle group."))
+
+        let korean = draft.validationErrors(now: now, language: .ko)
+        XCTAssertTrue(korean.contains("운동 시간은 0보다 커야 합니다."))
+        XCTAssertTrue(korean.contains("미래 날짜로는 활동을 등록할 수 없습니다."))
+        XCTAssertTrue(korean.contains("근육 부위를 하나 이상 선택해 주세요."))
+    }
 }
