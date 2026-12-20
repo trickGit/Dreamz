@@ -9,6 +9,7 @@
 - [x] Registrar cardio com modalidade, duração, distância opcional, intensidade, data/hora e notas opcionais.
 - [x] Criar histórico cronológico agrupado por data, filtros, detalhes, edição, exclusão e selo de dia duplo.
 - [x] Atualizar identidade visual acolhedora com tokens claro/escuro em `DUOPULSE/Design/Theme.swift`.
+- [x] Criar e integrar o AppIcon do DUOPULSE, sem texto, com marca de pulso e folha/coração em paleta lima, azul, pêssego e off-white, incluindo escalas iPhone, iPad e marketing.
 - [x] Criar aba Ajustes com idioma (PT/EN/KO + sistema), meta semanal (`1...14`, padrão `5`), distância informativa em `km`, aparência (`Sistema`/`Claro`/`Escuro`), Sobre/versão e aviso de armazenamento local.
 
 ## Pendente

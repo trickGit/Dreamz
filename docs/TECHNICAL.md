@@ -51,6 +51,10 @@ Um dia duplo exige pelo menos um treino de força e uma atividade de cardio na m
 
 Componentes SwiftUI, navegação nativa, SF Symbols, tipografia e espaçamento consistentes, com suporte a modo claro/escuro. A paleta inicial está em `DESIGN.md`; contraste e cores adaptáveis devem ser validados durante a evolução visual.
 
+## Ícone do aplicativo
+
+O AppIcon fica em `DUOPULSE/Assets.xcassets/AppIcon.appiconset` e é selecionado pelo build setting `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`. A marca não usa texto: combina o fundo lima do design system (`#D9F36B`), um círculo off-white e um traço azul de pulso com uma forma pêssego de folha/coração. O SVG `duopulse-mark.svg` documenta a arte vetorial e os PNGs fornecem as escalas exigidas pelo iOS 17 para iPhone, iPad e distribuição (`1024x1024`).
+
 ## Ajustes e localização
 
 A aba Ajustes (`Features/SettingsView.swift`) mantém preferências somente em `UserDefaults`, fora do SwiftData:
