@@ -79,6 +79,26 @@
 "format.distance" = "%@ km";
 "format.weeklyGoal.one" = "%@ atividade";
 "format.weeklyGoal.other" = "%@ atividades";
+"format.activityCount.one" = "%@ atividade";
+"format.activityCount.other" = "%@ atividades";
+
+/* Estatísticas */
+"stats.title" = "Estatísticas";
+"stats.period.label" = "Período";
+"stats.period.week" = "Semana";
+"stats.period.month" = "Mês";
+"stats.metric.activities" = "Atividades";
+"stats.metric.duration" = "Duração";
+"stats.metric.distance" = "Distância";
+"stats.goal.title" = "Meta semanal";
+"stats.goal.progress" = "%@ de %@ atividades";
+"stats.goal.reached" = "Meta semanal alcançada";
+"stats.chart.week" = "Atividades por dia";
+"stats.chart.month" = "Atividades por semana";
+"stats.chart.axis" = "Período";
+"stats.chart.accessibility" = "Gráfico de atividades";
+"stats.empty.title" = "Suas estatísticas começam aqui";
+"stats.empty.message" = "Registre uma atividade para ver seus totais e gráfico aqui.";
 
 /* Formulário */
 "form.title.register" = "Registrar %@";

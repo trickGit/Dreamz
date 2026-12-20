@@ -79,6 +79,26 @@
 "format.distance" = "%@ km";
 "format.weeklyGoal.one" = "%@개 활동";
 "format.weeklyGoal.other" = "%@개 활동";
+"format.activityCount.one" = "%@개 활동";
+"format.activityCount.other" = "%@개 활동";
+
+/* 통계 */
+"stats.title" = "통계";
+"stats.period.label" = "기간";
+"stats.period.week" = "주간";
+"stats.period.month" = "월간";
+"stats.metric.activities" = "활동";
+"stats.metric.duration" = "시간";
+"stats.metric.distance" = "거리";
+"stats.goal.title" = "주간 목표";
+"stats.goal.progress" = "활동 %@개 / %@개";
+"stats.goal.reached" = "주간 목표를 달성했어요";
+"stats.chart.week" = "요일별 활동";
+"stats.chart.month" = "주별 활동";
+"stats.chart.axis" = "기간";
+"stats.chart.accessibility" = "활동 그래프";
+"stats.empty.title" = "통계가 여기에서 시작돼요";
+"stats.empty.message" = "활동을 기록하면 합계와 그래프가 여기에 나타나요.";
 
 /* 입력 양식 */
 "form.title.register" = "%@ 등록";

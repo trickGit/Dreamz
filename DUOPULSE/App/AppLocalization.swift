@@ -137,12 +137,27 @@ enum AppFormatting {
         return language.format(key, integer(value, in: language))
     }
 
-    private static func integer(_ value: Int, in language: AppLanguage) -> String {
+    static func activityCount(_ value: Int, in language: AppLanguage) -> String {
+        let key = value == 1 ? "format.activityCount.one" : "format.activityCount.other"
+        return language.format(key, integer(value, in: language))
+    }
+
+    static func integer(_ value: Int, in language: AppLanguage) -> String {
         let formatter = NumberFormatter()
         formatter.locale = language.locale
         formatter.numberStyle = .decimal
         formatter.usesGroupingSeparator = false
         formatter.maximumFractionDigits = 0
+        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+    }
+
+    static func decimal(_ value: Double, maxFractionDigits: Int = 1, in language: AppLanguage) -> String {
+        let formatter = NumberFormatter()
+        formatter.locale = language.locale
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = false
+        formatter.maximumFractionDigits = maxFractionDigits
+        formatter.minimumFractionDigits = 0
         return formatter.string(from: NSNumber(value: value)) ?? String(value)
     }
 }

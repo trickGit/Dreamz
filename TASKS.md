@@ -11,11 +11,12 @@
 - [x] Atualizar identidade visual acolhedora com tokens claro/escuro em `DUOPULSE/Design/Theme.swift`.
 - [x] Criar e integrar o AppIcon do DUOPULSE, sem texto, com marca de pulso e folha/coração em paleta lima, azul, pêssego e off-white, incluindo escalas iPhone, iPad e marketing.
 - [x] Criar aba Ajustes com idioma (PT/EN/KO + sistema), meta semanal (`1...14`, padrão `5`), distância informativa em `km`, aparência (`Sistema`/`Claro`/`Escuro`), Sobre/versão e aviso de armazenamento local.
+- [x] Criar V1 enxuta de Estatísticas com seletor Semana/Mês, totais reais, gráfico por período, progresso da meta semanal, estado vazio e localização PT/EN/KO.
 
 ## Pendente
 
 ### Validação desta retomada (Xcode 15.2 / iPhone 15 iOS 17.2)
-- [x] Executar `xcodebuild test` na suíte completa: 46 testes, 0 falhas.
+- [x] Executar `xcodebuild test` na suíte completa: 53 testes, 0 falhas.
 - [x] Confirmar no app compilado os recursos `pt-BR.lproj`, `en.lproj` e `ko.lproj`.
 - [x] Conferir visualmente Ajustes em inglês com tema escuro: idioma, aparência, meta padrão 5 (faixa 1–14) e distância somente em km.
 - [ ] Repetir navegação manual de troca imediata PT/EN/KO e aparência no simulador após reinicialização estável; a captura de inglês/escuro foi feita, mas o Simulator ficou sem responder durante a navegação seguinte.
@@ -28,7 +29,7 @@
 
 ### 3. Funcionalidades principais
 - [ ] Evoluir Início com progresso semanal real (consumindo `weeklyGoal`), distribuição e atividades recentes.
-- [ ] Criar estatísticas semanais/mensais, horas, contagens, distância, dias duplos e gráficos com dados reais.
+- [ ] Evoluir Estatísticas além da V1 enxuta: dias duplos, distribuição por tipo e outras métricas somente após aprovação explícita.
 
 ### 4. Testes e refinamento
 - [ ] Revalidar regras de semana segunda-domingo, meta por atividade, fuso local e classificação de dia duplo no Início e Estatísticas.

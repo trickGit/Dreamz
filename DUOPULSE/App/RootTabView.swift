@@ -15,7 +15,7 @@ struct RootTabView: View {
             HistoryView()
                 .tabItem { Label(language.text("tab.history"), systemImage: "clock.arrow.circlepath") }
 
-            PlaceholderTabView(title: language.text("tab.statistics"), symbol: "chart.bar")
+            StatisticsView()
                 .tabItem { Label(language.text("tab.statistics"), systemImage: "chart.bar") }
 
             SettingsView()

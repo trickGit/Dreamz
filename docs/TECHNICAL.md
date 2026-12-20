@@ -11,9 +11,9 @@ Aplicativo nativo para iOS, escrito em Swift e SwiftUI, com SwiftData para persi
 - **Views SwiftUI:** apresentação, navegação nativa e entrada de dados. As telas usam `@Query`, `@Environment(\.modelContext)` e `@Environment(\.appLanguage)` diretamente, sem view models ou abstrações genéricas prematuras.
 - **Domínio:** `Domain/ActivityTypes.swift` define os tipos de atividade, modalidades, grupos musculares, intensidade, `ActivitySummary` e `ActivityDraft`, que valida os campos antes de persistir com mensagens localizadas. `Domain/DateRules.swift` concentra regras puras de calendário (incluindo `homeTitle(for:locale:)`) e classificação de dia duplo. `Domain/ActivityHistory.swift` concentra filtro e agrupamento do histórico.
 - **Persistência:** `Persistence/ActivityEntry.swift` define o modelo SwiftData e a aplicação de rascunhos; `Persistence/ModelContainerFactory.swift` cria containers local, em memória e com URL explícita; `Persistence/ActivityEntrySnapshot.swift` guarda uma cópia em valores usada pelo detalhe durante a exclusão, calculando o título localizado apenas na exibição.
-- **Estatísticas:** planejadas para um incremento posterior, derivadas somente de registros reais; nenhuma amostra fictícia é apresentada como dado do usuário.
+- **Estatísticas:** `Domain/Statistics.swift` concentra cálculos puros de semana/mês, totais e buckets do gráfico; `Features/StatisticsView.swift` usa `@Query` para atualizar após inclusão/exclusão e apresenta a meta semanal local. Nenhuma amostra fictícia é apresentada como dado do usuário.
 
-Os incrementos implementados cobrem: registro local de força e cardio, validação dos campos, histórico agrupado com filtros, detalhe, edição, exclusão confirmada, estados vazios, identidade visual acolhedora (`Design/Theme.swift`), aba Ajustes (`Features/SettingsView.swift`) e localização imediata PT/EN/KO. A tela inicial já traz o visual acolhedor e ações rápidas, mas progresso semanal, meta, distribuição e estatísticas permanecem planejados (a meta semanal salva em Ajustes será consumida quando o resumo do Início entrar). A aba Estatísticas continua com um estado provisório honesto até o próximo incremento.
+Os incrementos implementados cobrem: registro local de força e cardio, validação dos campos, histórico agrupado com filtros, detalhe, edição, exclusão confirmada, estados vazios, identidade visual acolhedora (`Design/Theme.swift`), aba Ajustes (`Features/SettingsView.swift`), Estatísticas V1 e localização imediata PT/EN/KO. A V1 de Estatísticas limita-se a semana/mês, atividades, duração, distância em km, gráfico simples, meta semanal e estado vazio. Distribuição por tipo, comparações, ano, streaks, calorias, pace e frequência cardíaca permanecem fora do escopo.
 
 ## Modelo de dados e validação
 
@@ -77,12 +77,13 @@ Os testes XCTest ficam em `DUOPULSETests` e usam calendário e fuso explícitos 
 - `ActivityPersistenceTests`: persistência local em memória, reabertura do armazenamento, edição, exclusão, snapshot após exclusão, limpeza de campos ao aplicar rascunho de outro tipo e preservação de `rawValue`/notas sob troca de idioma.
 - `AppLocalizationTests`: resolução de idioma do sistema, fallback para inglês, seleção manual, carregamento dos `.lproj`, paridade de chaves entre PT/EN/KO, rótulos de enums, formatação e datas localizadas.
 - `PreferencesStoreTests`: padrões (`system`, `system`, `5`), persistência em `UserDefaults`, mapeamento de `ColorScheme`, clamping da meta semanal (`1...14`), fallback de valores inválidos e leitura de `AppInfo`.
+- `StatisticsTests`: totais com campos opcionais ausentes ou inválidos, semana segunda–domingo, fronteiras à meia-noite, buckets diários/semanais no calendário local e estado vazio sem divisão por zero.
 
 Testes de interface e validação manual em simulador podem ser limitados pelo ambiente de desenvolvimento; a lógica de domínio, o histórico e a persistência são cobertos por testes unitários.
 
-### Validação executada em 19/12/2026
+### Validação executada em 20/12/2026
 
-No Xcode 15.2, com destino `iPhone 15 (iOS 17.2)`, a suíte completa foi executada com `xcodebuild test -parallel-testing-enabled NO DEBUG_INFORMATION_FORMAT=dwarf`: 46 testes passaram, sem falhas. O formato DWARF foi usado apenas para evitar o bloqueio do `dsymutil` observado na primeira tentativa; não altera o código do app.
+No Xcode 15.2, com destino `iPhone 15 (iOS 17.2)`, a suíte completa foi executada com `xcodebuild test -parallel-testing-enabled NO DEBUG_INFORMATION_FORMAT=dwarf`: 53 testes passaram, sem falhas. A cobertura inclui registros exatamente na meia-noite de fronteiras, usando intervalos semiabertos para evitar dupla contagem. O formato DWARF foi usado apenas para evitar o bloqueio do `dsymutil` observado anteriormente; não altera o código do app.
 
 Também foram confirmados os três recursos de localização no app compilado e uma captura manual da tela Ajustes em inglês, tema escuro, meta 5 e distância em quilômetros. A repetição manual da navegação entre os três idiomas permanece pendente porque o Simulator deixou de responder durante a interação seguinte.
 

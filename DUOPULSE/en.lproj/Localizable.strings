@@ -79,6 +79,26 @@
 "format.distance" = "%@ km";
 "format.weeklyGoal.one" = "%@ activity";
 "format.weeklyGoal.other" = "%@ activities";
+"format.activityCount.one" = "%@ activity";
+"format.activityCount.other" = "%@ activities";
+
+/* Statistics */
+"stats.title" = "Statistics";
+"stats.period.label" = "Period";
+"stats.period.week" = "Week";
+"stats.period.month" = "Month";
+"stats.metric.activities" = "Activities";
+"stats.metric.duration" = "Duration";
+"stats.metric.distance" = "Distance";
+"stats.goal.title" = "Weekly goal";
+"stats.goal.progress" = "%@ of %@ activities";
+"stats.goal.reached" = "Weekly goal reached";
+"stats.chart.week" = "Activities by day";
+"stats.chart.month" = "Activities by week";
+"stats.chart.axis" = "Period";
+"stats.chart.accessibility" = "Activity chart";
+"stats.empty.title" = "Your statistics start here";
+"stats.empty.message" = "Log an activity to see your totals and chart here.";
 
 /* Form */
 "form.title.register" = "Log %@";
